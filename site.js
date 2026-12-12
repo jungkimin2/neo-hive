@@ -179,16 +179,21 @@ sportsButtons.forEach((btn,i)=>{
   });
 });
 many('[data-change]').forEach(btn=>btn.addEventListener('click',()=>setSport(index+Number(btn.dataset.change))));
-let startPoint;
-hero.addEventListener('touchstart',e=>{startPoint=e.touches.length===1?e.touches[0]:null},{passive:true});
-hero.addEventListener('touchend',e=>{
-  if(!startPoint||!e.changedTouches[0])return;
-  const dx=e.changedTouches[0].clientX-startPoint.clientX;
-  const dy=e.changedTouches[0].clientY-startPoint.clientY;
-  if(Math.abs(dx)>Math.max(56, Math.abs(dy)*1.6))setSport(index-Math.sign(dx));
-  startPoint=null;
-},{passive:true});
-
+function onSwipe(surface, move) {
+  let start;
+  surface.addEventListener('touchstart',e=>{
+    start=e.touches.length===1 && !e.target.closest('.story-controls') ? e.touches[0] : null;
+  },{passive:true});
+  surface.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  surface.addEventListener('touchend',e=>{
+    if(!start || !e.changedTouches.length)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    const dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>Math.max(48,Math.abs(dy)*1.6))move(-Math.sign(dx));
+  },{passive:true});
+}
+onSwipe(hero,step=>setSport(index+step));
 
 // App snapshots use example data only.
 const steps = many('.step');
@@ -328,6 +333,68 @@ many('[data-film]').forEach(button=>button.addEventListener('click',()=>{
 film.addEventListener('close',()=>{
   video.pause();video.removeAttribute('src');video.replaceChildren();video.load();
 });
+// Photo stories in the partner area never change the hero or a draft invitation.
+function initPartnerStories(root) {
+  const frames=one('.story-frames',root);
+  const slides=many('.story-slide',frames);
+  const controls=one('.story-controls',root);
+  const toggle=one('.story-toggle',controls);
+  const position=one('.story-position',controls);
+  let current=0, inView=false, timer;
+  let auto=!reduceMotion.matches && !pauseForData;
+
+  function schedule() {
+    clearTimeout(timer);
+    if(auto && inView && !document.hidden && !one('dialog[open]')){
+      timer=setTimeout(()=>show(current+1),6500);
+    }
+  }
+  function setAuto(value) {
+    auto=value;
+    toggle.classList.toggle('paused',!auto);
+    toggle.setAttribute('aria-label',auto?'소개 슬라이드 일시정지':'소개 슬라이드 자동 넘김 시작');
+    frames.setAttribute('aria-live',auto?'off':'polite');
+    schedule();
+  }
+  function show(next) {
+    slides[current].setAttribute('aria-hidden','true');
+    current=(next+slides.length)%slides.length;
+    slides[current].setAttribute('aria-hidden','false');
+    one('b',position).textContent=String(current+1).padStart(2,'0');
+    position.style.setProperty('--fraction',(current+1)/slides.length);
+    schedule();
+  }
+  function move(step) {
+    setAuto(false);
+    show(current+step);
+  }
+  toggle.addEventListener('click',()=>setAuto(!auto));
+  many('[data-story-step]',controls).forEach(button=>{
+    button.addEventListener('click',()=>move(Number(button.dataset.storyStep)));
+  });
+  root.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      move(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  root.addEventListener('focusin',e=>{
+    if(e.target.matches(':focus-visible') && !root.contains(e.relatedTarget))setAuto(false);
+  });
+  onSwipe(root,move);
+  new IntersectionObserver(([entry])=>{
+    inView=entry.intersectionRatio>=.4;
+    schedule();
+  },{threshold:.4}).observe(root);
+  document.addEventListener('visibilitychange',schedule);
+  reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches)setAuto(false)});
+  const dialogs=new MutationObserver(schedule);
+  many('dialog').forEach(el=>dialogs.observe(el,{attributes:true,attributeFilter:['open']}));
+  controls.hidden=false;
+  setAuto(auto);
+}
+initPartnerStories(one('.hive-stories'));
+
 const flip=one('.flip');
 flip.addEventListener('click',()=>{
   const back=flip.getAttribute('aria-pressed')!=='true';

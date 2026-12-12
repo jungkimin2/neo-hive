@@ -1,6 +1,7 @@
 @font-face{font-family:Pretendard;src:url("assets/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   color-scheme:dark;--ink:#060f16;--panel:#0b1821;--mint:#37f5bd;--faint:#a3b1bc;
+  --action:linear-gradient(90deg,#16ce88,#6adfd6);--action-ink:#042334;
   --edge:rgba(217,240,255,.16);--bar:82px;--pad:clamp(84px,9vw,154px);
   --gutter:clamp(24px,7.3vw,160px);
   font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
@@ -25,18 +26,18 @@ h2{font-size:clamp(40px,4.25vw,68px);line-height:1.15;font-weight:790;letter-spa
 h3{font-size:clamp(26px,2.4vw,40px);letter-spacing:-.05em;line-height:1.25}
 .label,.kicker{font-size:13px;font-weight:780;letter-spacing:.16em;color:var(--mint);line-height:1.2;display:flex;align-items:center;gap:12px;margin-bottom:24px}
 .lead{color:#afbdc7;line-height:1.65;font-size:clamp(17px,1.36vw,21px);margin:18px 0 32px}
-.pill,.store,.round,.text-link,.play-ball{display:inline-flex;justify-content:center;align-items:center;gap:10px;transition:color .22s,background .22s,border-color .22s,transform .22s}
-.pill{min-height:56px;padding:0 26px;background:var(--mint);color:#041b18;border-radius:100px;font-size:17px;font-weight:750;white-space:nowrap}
-.pill:hover{background:#7bffda;transform:translateY(-2px)}
-.pill.secondary{color:inherit;border:1px solid #6b7980;background:none}
-.pill.secondary:hover,.round:hover{background:#ffffff17;border-color:white}
+.pill,.store,.round,.text-link{display:inline-flex;justify-content:center;align-items:center;gap:10px;transition:color .22s,background .22s,border-color .22s,transform .22s}
+.pill{min-height:56px;padding:0 26px;background:var(--action);color:var(--action-ink);border-radius:16px;font-size:17px;font-weight:750;white-space:nowrap}
+.pill:not(.secondary):hover:not(:active),.store:hover:not(:active){filter:brightness(1.08);transform:translateY(-2px)}
+.pill.secondary{color:#a3f5de;border:1px solid #399587;background:linear-gradient(90deg,#0d372e,#103038)}
+.pill.secondary:hover{border-color:#61dcc8;color:#edfffa;transform:translateY(-2px)}
+.round:hover{background:#ffffff17;border-color:white}
 .pill:active,.store:active,.round:active{transform:scale(.97)}
 .round{border:1px solid #ffffff66;width:46px;height:46px;color:white;border-radius:50%}
 .round svg{width:21px;height:21px;stroke-width:1.7}
 .stores{display:flex;gap:13px}
-.store{font-size:18px;line-height:1;font-weight:660;letter-spacing:-.025em;height:59px;padding:0 24px;background:#f8fbfe;color:#061019;border-radius:14px;min-width:168px}
+.store{font-size:18px;line-height:1;font-weight:660;letter-spacing:-.025em;height:59px;padding:0 24px;background:var(--action);color:var(--action-ink);border-radius:16px;min-width:168px}
 .store svg{width:24px;height:24px}
-.store:hover{background:var(--mint);transform:translateY(-3px)}
 header{position:sticky;top:0;z-index:20;background:rgba(5,14,21,.96);backdrop-filter:blur(24px);border-bottom:1px solid #ffffff0d}
 .header-row,.header-actions,.brand,nav{display:flex;align-items:center}
 .header-row{height:calc(var(--bar) - 1px);justify-content:space-between}
@@ -46,7 +47,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(5,14,21,.96);backdrop-fi
 nav{gap:clamp(20px,2.4vw,48px)}
 nav a{font-weight:600;color:#e3ebef;font-size:16px;transition:color .2s}
 nav a:hover,nav a[aria-current]{color:var(--mint)}
-.download{font-size:15px;padding-inline:22px;min-height:44px;gap:9px}
+.download{border-radius:13px;font-size:15px;padding-inline:22px;min-height:44px;gap:9px}
 .download svg{width:17px;height:17px;stroke-width:2.4}
 .hamburger{display:none}
 .hero{position:relative;background:#040e18;isolation:isolate;touch-action:pan-y pinch-zoom}
@@ -69,7 +70,7 @@ h1{font-size:clamp(70px,6.85vw,116px);font-weight:830;letter-spacing:-.057em;wor
 .sports{justify-content:space-between;width:min(80%,950px)}
 .sports button{position:relative;min-height:clamp(88px,7.7vw,124px);justify-content:center;gap:10px;font-size:clamp(16px,1.25vw,21px);font-weight:610;color:#ced7dd;transition:color .23s;white-space:nowrap}
 .sports button svg{width:1.55em;height:1.55em}
-.sports button:before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--mint);top:-2px;transform:scaleX(0);transition:transform .3s}
+.sports button:before{content:"";position:absolute;left:0;right:0;height:3px;background:var(--action);top:-2px;transform:scaleX(0);transition:transform .3s}
 .sports button[aria-pressed=true]:before{transform:scaleX(1)}
 .sports button[aria-pressed=true],.sports button:hover{color:var(--mint)}
 .slide-control{gap:12px}
@@ -106,7 +107,7 @@ h1{font-size:clamp(70px,6.85vw,116px);font-weight:830;letter-spacing:-.057em;wor
 .screen-box small{font-size:11px;color:#c1cbce;display:block;margin-top:12px}
 .center-box div:last-child{margin-top:14px;border-top:1px solid #29505e;padding-top:11px;font-size:12px}
 .mini-tabs{justify-content:space-between;padding:3px 30px 3px 3px;color:#cddfe6;font-weight:700;font-size:13px;border-radius:15px;background:#0b202b}
-.mini-tabs b,.app-cta{background:linear-gradient(100deg,#17ce88,#6adfd6);color:#05171e;border-radius:12px}
+.mini-tabs b,.app-cta{background:var(--action);color:var(--action-ink);border-radius:12px}
 .mini-tabs b{width:53%;text-align:center;padding:8px 0}
 .workout{background:#072b30;border-color:#127c68;position:relative;padding:14px 12px}
 .workout>b{font-size:11px}
@@ -144,16 +145,56 @@ h1{font-size:clamp(70px,6.85vw,116px);font-weight:830;letter-spacing:-.057em;wor
 .partner-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:55px}
 .products h3{margin:28px 0 12px}
-.products p,details p{color:#adbdc6;line-height:1.7;font-size:clamp(16px,1.23vw,20px);max-width:95%}
-.sample{height:clamp(315px,28vw,431px);display:grid;place-items:center;overflow:hidden;border-radius:24px;position:relative}
-.hive-product .sample{background:linear-gradient(90deg,#02151bea,#0e273a30),url("assets/crew.webp") 76% center/cover}
-.movie-preview{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;background:#00111c26;overflow:hidden}
-.movie-preview img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 50%;opacity:.94;transition:transform .55s}
-.movie-preview:hover img{transform:scale(1.045)}
-.movie-preview::after{content:"1:10";position:absolute;right:16px;bottom:15px;background:#010d16b8;padding:2px 8px;border-radius:6px;font-size:14px;font-weight:660;font-variant-numeric:tabular-nums;color:white}
-.play-ball{height:clamp(54px,6vw,70px);aspect-ratio:1;top:12%;box-shadow:0 5px 20px #0003;border-radius:50%;background:white;color:#061821;position:relative;z-index:1}
-.play-ball svg{fill:currentColor;width:23px;height:23px;margin-left:3px}
-.movie-preview:hover .play-ball{background:var(--mint);transform:scale(1.09)}
+.products article>p,details p{color:#adbdc6;line-height:1.7;font-size:clamp(16px,1.23vw,20px);max-width:95%}
+.sample{height:clamp(328px,28vw,431px);display:grid;place-items:center;overflow:hidden;border-radius:24px;position:relative}
+/* Each photo leaves space for a short story. The navigation stays still. */
+.hive-stories{background:#051420;isolation:isolate;container-type:inline-size;touch-action:pan-y pinch-zoom}
+.story-frames,.story-slide,.story-slide img,.story-slide:after{position:absolute;inset:0;width:100%;height:100%}
+.story-slide{isolation:isolate;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.story-slide[aria-hidden=false]{opacity:1;visibility:visible;transition-delay:0s}
+.story-slide img{z-index:-2;object-fit:cover;object-position:72% 40%;user-select:none}
+.story-slide[data-story=tennis] img{object-position:center top}
+.story-slide:after{content:"";z-index:-1;background:linear-gradient(90deg,#02101cdb,#02101c8c 43%,#02101c00 80%),linear-gradient(0deg,#001221ed,transparent 64%)}
+.story-caption,.story-controls{--inset:clamp(18px,5.5cqi,36px);position:absolute;left:var(--inset);right:var(--inset)}
+.story-caption{bottom:clamp(80px,16cqi,110px);color:white;text-shadow:0 2px 12px #0006}
+.story-slide[aria-hidden=true] .story-caption{opacity:0;transition:opacity .14s}
+.story-slide[aria-hidden=false] .story-caption{animation:story-arrive .45s .08s ease-out both}
+@keyframes story-arrive{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:translateX(0)}}
+.story-caption span{display:flex;align-items:center;gap:7px;color:#62f5cb;font-size:clamp(14px,2.65cqi,17px);font-weight:730}
+.story-caption svg{width:1.44em;height:1.44em}
+.story-caption strong{display:block;margin:clamp(10px,2.5cqi,17px) 0 clamp(9px,2.1cqi,14px);font-weight:780;font-size:clamp(25px,6.2cqi,41px);letter-spacing:-.05em;line-height:1.16}
+.story-caption p{font-size:clamp(14px,2.85cqi,18px);color:#edf4fa;line-height:1.5;font-weight:510;letter-spacing:-.03em}
+.story-controls{display:flex;align-items:center;gap:7px;bottom:clamp(14px,4.2cqi,25px)}
+.story-position{display:flex;align-items:center;gap:10px;color:#c4ced4;margin-right:auto;font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
+.story-position b{color:white;font-weight:750}
+.story-position i{display:block;width:clamp(42px,17cqi,108px);height:3px;border-radius:4px;background:#ffffff42;overflow:hidden}
+.story-position i:before{content:"";display:block;width:100%;height:100%;background:var(--action);transform:scaleX(var(--fraction,.1111));transform-origin:left;transition:transform .45s}
+.story-controls button{display:grid;place-items:center;background:#00142280;backdrop-filter:blur(10px);border-radius:50%;width:clamp(40px,8cqi,46px);aspect-ratio:1;color:white;border:1px solid #ffffff6e;transition:background-color .2s,color .2s}
+.story-controls button:hover,.story-controls button:focus-visible{background:var(--action);color:var(--action-ink);border-color:transparent}
+.story-controls .story-toggle{border:0;background:#00142259}
+.story-toggle svg{width:16px;height:16px;fill:currentColor}
+.story-toggle:not(.paused) svg+svg,.story-toggle.paused svg:first-child{display:none}
+/* The two tennis players stand on opposite edges. Preserve both faces. */
+@container (min-width:461px){
+ .story-slide[data-story=tennis]:after{background:linear-gradient(0deg,#02101cef,transparent 73%),radial-gradient(ellipse 39% 73% at 50% 45%,#03111edb 8%,#03111e8c 60%,transparent)}
+ .story-slide[data-story=tennis] .story-caption{text-align:center}
+ .story-slide[data-story=tennis] .story-caption span{justify-content:center}
+}
+@container (max-width:460px){
+ .story-slide img{height:min(100%,78cqi);object-position:77% top;mask-image:linear-gradient(0deg,transparent,#000 18%)}
+ .story-slide:is([data-story=boxing],[data-story=yoga],[data-story=table]) img{object-position:91% top}
+ .story-slide[data-story=run] img{object-position:84% top}
+ .story-slide[data-story=golf] img{object-position:62% top}
+ .story-slide:after{background:linear-gradient(90deg,#041323aa,transparent 96%),linear-gradient(0deg,#02111efc 0%,#02111ea6 43%,transparent 82%)}
+ .story-slide[data-story=tennis] img{height:auto}
+ .story-slide[data-story=tennis]:after{background:linear-gradient(0deg,#051420 46%,#051420bb 59%,transparent 82%)}
+ .story-caption{bottom:77px}
+}
+@container (max-width:320px){
+ .story-position{gap:6px;font-size:12px}
+ .story-controls{gap:4px}
+ .story-caption p{font-size:13px}
+}
 .smart-product .sample{background:radial-gradient(ellipse at 45% 75%,#245152,#102933 58%,#11222c)}
 .flip{width:100%;height:100%;display:grid;place-items:center;perspective:1100px;padding-bottom:22px}
 .card-sides{position:relative;display:block;width:min(54%,360px);aspect-ratio:1.42;transform:rotateZ(-9deg) rotateY(-16deg);transform-style:preserve-3d;transition:transform .65s ease;box-shadow:0 28px 46px #0006;border-radius:17px}
@@ -257,7 +298,7 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;accent-color:
  .invite-fields{display:block}.invite-fields label+label{margin-top:14px}
  .invite-actions .pill{font-size:15px;min-height:50px;padding-inline:15px}.invitation{min-height:460px;padding:24px}
  .invite-place strong{font-size:32px;max-width:100%}.invite-place p{font-size:16px}
- .products{gap:24px}.sample{height:259px}
+ .products{gap:24px}.sample{height:305px}
  .card-sides{width:65%}.turn{bottom:16px}
  .faq-grid{grid-template-columns:1fr 1.5fr}
 }
@@ -302,8 +343,9 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;accent-color:
  .invite-place p{font-size:15px;margin-top:5px;gap:6px}.sticker{width:min(20%,100px)}
  .partner-head{display:block}.partner-head .pill{margin-top:26px;min-height:48px;font-size:16px;padding-inline:21px}
  .products{gap:44px;margin-top:34px}
- .products p,details p{font-size:16px;max-width:100%}
+ .products article>p,details p{font-size:16px;max-width:100%}
  .sample{height:clamp(240px,67vw,360px)}
+ .hive-stories{height:clamp(310px,77vw,380px)}
  .products h3{margin:22px 0 9px}.text-link{margin-top:14px;font-size:16px}
  .faq-grid>div:first-child{position:relative}
  .hello-bee{position:absolute;width:75px;height:75px;right:6px;bottom:-4px}
@@ -348,9 +390,9 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;accent-color:
 .hero-inner{position:relative}
 .hero-tools{position:absolute;right:0;bottom:calc(clamp(88px,7.7vw,124px) + 42px);display:flex;align-items:center;gap:10px}
 .watch-brand{display:flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border:1px solid #ffffff50;background:#03141c69;backdrop-filter:blur(18px);border-radius:50px;color:#fff;font-size:15px;font-weight:620;transition:background .22s}
-.watch-brand span{display:grid;place-items:center;background:#ffffff;color:var(--ink);border-radius:50%;width:35px;height:35px}
+.watch-brand span{display:grid;place-items:center;background:var(--action);color:var(--action-ink);border-radius:50%;width:35px;height:35px}
 .watch-brand svg{width:15px;height:15px;fill:currentColor;transform:translateX(1px)}
-.watch-brand:hover{background:#0b1725bd}.watch-brand:hover span{background:var(--mint)}
+.watch-brand:hover{background:#0b1725bd}.watch-brand:hover span{filter:brightness(1.1)}
 #movie.wide-film{width:min(1090px,94vw,calc((100dvh - 110px)*1.7778))}
 #movie.wide-film video{aspect-ratio:16/9}
 @media(max-width:740px){
