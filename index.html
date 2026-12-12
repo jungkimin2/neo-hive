@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/run.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css">
-  <link rel="preload" as="script" href="site.js">
+  <link rel="stylesheet" href="style.css?v=0b8aa74574">
+  <link rel="preload" as="script" href="site.js?v=1734c34b27">
 </head>
 <body id="top">
 <a class="skip" href="#intro">본문으로 이동</a>
@@ -154,18 +154,18 @@
     <div class="frame">
       <div class="honor-top">
         <div class="honor-info">
-          <p class="label">HONOR TIERS</p>
-          <h2 id="honor-title">이번 달의 꾸준함이<br>다음 달의 <em>티어</em>로.</h2>
-          <p class="lead">이번 달 센터에서 QR이나 NFC로 체크인한 횟수에 따라 다음 달 티어가 정해져요. <strong>티어마다 회원권 재등록 혜택이 달라요.</strong></p>
+          <p class="label">WEEKLY TIERS</p>
+          <h2 id="honor-title">이번 주, 나는<br>어떤 <em>티어</em>일까요?</h2>
+          <p class="lead">혼자든 함께든, 한 주 동안 센터에서 QR이나 NFC로 체크인한 날을 세어 보세요. <strong>운동 종목과 티어에 따라 혜택이 달라요.</strong></p>
           <div class="honor-test">
-            <div><label for="checkins">이번 달 체크인 <small>하루 1회 집계</small></label><output for="checkins" id="honor-count">16회</output></div>
-            <input type="range" min="0" max="31" step="1" value="16" id="checkins" aria-describedby="honor-help" aria-valuetext="이번 달 16회, 다음 달 골드">
-            <p id="honor-help">횟수를 조절하거나 배지를 눌러 혜택을 비교해 보세요.</p>
+            <div><label for="checkins">이번 주 체크인 <small>하루 1회 집계</small></label><output for="checkins" id="honor-count">4회</output></div>
+            <input type="range" min="0" max="7" step="1" value="4" id="checkins" aria-describedby="honor-help" aria-valuetext="주 4회, 골드">
+            <p id="honor-help">횟수를 조절하거나 배지를 눌러 혜택 예시를 비교해 보세요.</p>
           </div>
           <div class="honor-benefit" role="status" aria-atomic="true">
             <svg aria-hidden="true" focusable="false" class="lucide lucide-gift" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="3" y="8" width="18" height="4" rx="1" /> <path d="M12 8v13" /> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /> </svg>
             <div>
-              <p id="benefit-title">골드 재등록 혜택</p>
+              <p><span id="benefit-title">골드 재등록 혜택</span> <span class="benefit-example">예시</span></p>
               <strong id="benefit-detail">회원권 14일 연장 · 3% 할인</strong>
             </div>
           </div>
@@ -173,20 +173,20 @@
         <div class="medal-stage">
           <div class="medal-image"><img src="assets/tiers/gold.png" width="384" height="384" alt="" loading="lazy"></div>
           <div class="medal-text" role="status" aria-atomic="true">
-            <p>다음 달 예상 티어</p>
+            <p>주간 티어 미리보기</p>
             <h3>골드</h3>
-            <span>4회 더 체크인하면 다이아</span>
+            <span>1회 더 체크인하면 다이아</span>
           </div>
         </div>
       </div>
-      <div class="honor-track" role="group" aria-label="월간 체크인 횟수별 명예 티어와 재등록 혜택">
-          <button type="button" data-min="0" data-benefit="기본 회원권 기간 적용" data-color="#84ff84" aria-pressed="false"><img src="assets/tiers/sprout.png" width="96" height="96" loading="lazy" alt=""><strong>새싹</strong><span>월 0~2회</span></button>
-          <button type="button" data-min="3" data-benefit="회원권 3일 연장" data-color="#ffad78" aria-pressed="false"><img src="assets/tiers/bronze.png" width="96" height="96" loading="lazy" alt=""><strong>브론즈</strong><span>월 3~10회</span></button>
-          <button type="button" data-min="11" data-benefit="회원권 7일 연장" data-color="#c6e4ff" aria-pressed="false"><img src="assets/tiers/silver.png" width="96" height="96" loading="lazy" alt=""><strong>실버</strong><span>월 11~15회</span></button>
-          <button type="button" data-min="16" data-benefit="회원권 14일 연장 · 3% 할인" data-color="#ffda7a" aria-pressed="true"><img src="assets/tiers/gold.png" width="96" height="96" loading="lazy" alt=""><strong>골드</strong><span>월 16~19회</span></button>
-          <button type="button" data-min="20" data-benefit="회원권 20일 연장 · 5% 할인" data-color="#66eeff" aria-pressed="false"><img src="assets/tiers/diamond.png" width="96" height="96" loading="lazy" alt=""><strong>다이아</strong><span>월 20회 이상</span></button>
+      <div class="honor-track" role="group" aria-label="주간 체크인 횟수별 티어와 재등록 혜택 예시">
+          <button type="button" data-min="0" data-benefit="기본 회원권 기간 적용" data-color="#84ff84" aria-pressed="false"><img src="assets/tiers/sprout.png" width="96" height="96" loading="lazy" alt=""><strong>새싹</strong><span>주 0~1회</span></button>
+          <button type="button" data-min="2" data-benefit="회원권 3일 연장" data-color="#ffad78" aria-pressed="false"><img src="assets/tiers/bronze.png" width="96" height="96" loading="lazy" alt=""><strong>브론즈</strong><span>주 2회</span></button>
+          <button type="button" data-min="3" data-benefit="회원권 7일 연장" data-color="#c6e4ff" aria-pressed="false"><img src="assets/tiers/silver.png" width="96" height="96" loading="lazy" alt=""><strong>실버</strong><span>주 3회</span></button>
+          <button type="button" data-min="4" data-benefit="회원권 14일 연장 · 3% 할인" data-color="#ffda7a" aria-pressed="true"><img src="assets/tiers/gold.png" width="96" height="96" loading="lazy" alt=""><strong>골드</strong><span>주 4회</span></button>
+          <button type="button" data-min="5" data-benefit="회원권 20일 연장 · 5% 할인" data-color="#66eeff" aria-pressed="false"><img src="assets/tiers/diamond.png" width="96" height="96" loading="lazy" alt=""><strong>다이아</strong><span>주 5회 이상</span></button>
       </div>
-      <p class="honor-terms">회원권 연장 혜택은 기간제에만 적용돼요. <span>할인 조건은 이용 중인 센터에 확인해 주세요.</span></p>
+      <p class="honor-terms">기간제 회원권 기준 예시예요. <span>실제 혜택과 적용 조건은 이용 중인 센터에 확인해 주세요.</span></p>
     </div>
   </section>
 
@@ -254,7 +254,7 @@
         <details><summary>모든 운동을 앱에서 바로 찾을 수 있나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>현재 지도에서 찾을 수 있는 종목은 헬스입니다. 다른 종목은 순차적으로 준비하고 있어요. 이 페이지의 운동 초대장은 앱 가입 없이 어떤 운동으로든 만들 수 있습니다.</p></details>
         <details><summary>어느 시설에서나 체크인할 수 있나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>네오하이브가 지원되는 센터에서 이용할 수 있어요. 방문 전에 앱에서 센터 정보와 이용권을 확인하고, 현장에서 센터가 안내하는 QR 또는 NFC로 체크인하세요.</p></details>
         <details><summary>핏포인트는 언제 쌓이나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>운동 시간 등 각 미션의 적립 조건을 충족하면 지급돼요. 체크인만으로 자동 적립되지는 않아요. 자세한 조건과 적립 내역은 앱에서 확인할 수 있습니다.</p></details>
-        <details><summary>핏포인트가 쌓이면 티어가 올라가나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>핏포인트는 운동 미션을 달성하면 받는 보상이에요. 다음 달 명예 티어는 이번 달 QR·NFC 체크인 횟수로 정해져요. 회원권 연장과 할인 등 재등록 혜택은 앱의 ‘등급 혜택’에서 확인해 주세요.</p><a class="text-link" href="#tiers">다음 달 티어 미리 보기 <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></details>
+        <details><summary>핏포인트가 쌓이면 티어가 올라가나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>핏포인트는 운동 미션을 달성하면 받는 보상이에요. 주간 티어 미리보기는 한 주 동안 체크인한 횟수를 기준으로 해요. 회원권 연장과 할인은 예시이며, 실제 혜택은 운동 종목과 티어에 따라 달라요.</p><a class="text-link" href="#tiers">주간 티어 미리보기 <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></details>
         <details><summary>시설 제휴는 어떻게 신청하나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>시설명, 담당자명, 연락처와 관심 서비스를 남겨 주세요. 네오 하이브와 네오 스마트 중 하나만 선택하거나 두 서비스를 함께 문의할 수 있어요.</p><button class="text-link" data-dialog="partner">시설 제휴 문의 <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></button></details>
       </div>
     </div>
@@ -314,7 +314,7 @@
 </dialog>
 <script>
   // Execute both scripts in order when opening the HTML file directly.
-  const scripts = location.protocol === 'file:' ? ['assets/local.js', 'site.js'] : ['site.js'];
+  const scripts = location.protocol === 'file:' ? ['assets/local.js', 'site.js?v=1734c34b27'] : ['site.js?v=1734c34b27'];
   for (const src of scripts) {
     const script = document.createElement('script');
     script.async = false;

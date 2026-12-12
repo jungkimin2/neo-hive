@@ -376,7 +376,7 @@ one('[data-send]').addEventListener('click',()=>{
 });
 one('#partner').addEventListener('close',()=>{form.hidden=false;review.hidden=true;});
 
-// Check-ins determine the following month's badge independently of Fit Points.
+// Weekly preview only. Check-ins on the same day count once.
 const checkins=one('#checkins'), honor=one('.honor'), badges=many('.honor-track button');
 const badgeDisplay=one('.medal-image img');
 const benefitTitle=one('#benefit-title'), benefitDetail=one('#benefit-detail');
@@ -389,7 +389,7 @@ function previewBadge() {
   one('#honor-count').textContent=count+'회';
   honor.style.setProperty('--progress',count/Number(checkins.max)*100+'%');
   honor.style.setProperty('--tier',button.dataset.color);
-  checkins.setAttribute('aria-valuetext','이번 달 '+count+'회, 다음 달 '+tier);
+  checkins.setAttribute('aria-valuetext','주 '+count+'회, '+tier);
   badges.forEach((el,i)=>el.setAttribute('aria-pressed',i===active));
   if(previewedTier!==button){
     previewedTier=button;
