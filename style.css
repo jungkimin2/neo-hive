@@ -466,6 +466,7 @@ body:has(.hero.is-expanded){overflow:hidden}
 .has-reel .hero-art img.active{opacity:0}
 .has-reel .hero-art:after{background:linear-gradient(90deg,#040e18 4%,#040e18d6 30%,#040e1833 54%,transparent 75%),linear-gradient(0deg,#040e18 0%,#040e18c4 10%,transparent 32%)}
 .kicker .scene-label{font-size:1.29em;letter-spacing:-.025em;color:#fff;font-weight:710}
+.scene-en:empty{display:none}
 .scene-en{border-left:1px solid #acc8c873;padding-left:13px;margin-left:4px;line-height:1}
 .hero-art img[src$="hyrox.webp"]{object-position:89% center}
 .hero .sports button{font-variant-numeric:tabular-nums}

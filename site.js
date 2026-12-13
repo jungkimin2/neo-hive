@@ -80,7 +80,7 @@ function showLabel(i) {
   const chapter=storyChapters[-i-1];
   hero.dataset.scene=current?.dataset.scene || chapter[1];
   one('.scene-label').textContent=current?.textContent.trim() || chapter[2];
-  one('.scene-en').textContent=current?.dataset.en || 'NEOHIVE';
+  one('.scene-en').textContent=current?.dataset.en || '';
   sportsButtons.forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i));
 }
 function copyFor(i) {
@@ -143,6 +143,10 @@ function applySeek() {
   reel.currentTime=pendingSeek; pendingSeek=null;
 }
 reel.addEventListener('loadedmetadata',applySeek);
+// A paused seek has no playback frame callback to refresh the scene on exit.
+reel.addEventListener('seeked',()=>{
+  if(mode==='paused' && pendingSeek===null)storyLabel(reel.currentTime);
+});
 function allowed(){return (visible || expanded) && !document.hidden && !one('dialog[open]')}
 function syncReel(){
   if(!allowed() || !['auto','clip'].includes(mode)){reel.pause();return}
@@ -231,8 +235,16 @@ function startHD(){
   hd.preload='auto';
   stage.insertBefore(hd,caption);
   let showing=false, stopped=false, waiting=false, playing=false;
+  // On an unstable connection, wait for sustained sync before switching back to HD.
+  let syncedSince=null;
   function displayHD(ready){
+    if(!ready)syncedSince=null;
     if(showing===ready)return;
+    if(ready && !reel.paused){
+      const now=performance.now();
+      if(syncedSince===null)syncedSince=now;
+      if(now-syncedSince<150)return;
+    }
     showing=ready;
     hd.classList.toggle('synced',ready);
     quality.textContent=ready?'1080p':'720p';
