@@ -154,7 +154,7 @@ function syncReel(){
   });
 }
 reel.addEventListener('playing',()=>{if(mode==='auto'||mode==='clip')hero.classList.add('has-reel')});
-reel.addEventListener('error',()=>{settle();mediaTools.hidden=true});
+reel.addEventListener('error',()=>{if(expanded)closeFilm();settle();mediaTools.hidden=true});
 function setSport(n, focus=false, previewClip=true) {
   selectedSport=true;
   index=(n+sports.length)%sports.length;
@@ -180,9 +180,12 @@ motionToggle.addEventListener('click',()=>{
 // Inline sound and fullscreen share one media element, including playback position and volume.
 function syncSound(){
   const audible=!reel.muted && reel.volume>0;
-  soundToggle.setAttribute('aria-pressed',String(audible));
-  soundToggle.title=audible?'소리 끄기':'소리 켜기';
-  soundToggle.setAttribute('aria-label',soundToggle.title);
+  for(const button of [soundToggle,filmSound]){
+    button.setAttribute('aria-pressed',String(audible));
+    button.title=audible?'소리 끄기':'소리 켜기';
+    button.setAttribute('aria-label',button.title);
+  }
+  volume.value=reel.muted?0:reel.volume;
 }
 reel.addEventListener('volumechange',syncSound);
 function watchStory(){
@@ -200,80 +203,231 @@ function watchStory(){
   // A user gesture can resume playback blocked by the browser, but respect a manual pause.
   if(mode==='auto' && reel.paused)syncReel();
 }
-soundToggle.addEventListener('click',()=>{
+function toggleSound(){
   if(reel.muted||reel.volume===0){
     if(reel.volume===0)reel.volume=1;
     reel.muted=false;
     watchStory();
   }else reel.muted=true;
   syncSound();
+}
+soundToggle.addEventListener('click',toggleSound);
+
+// The inline video owns the clock, audio, loop and caption track throughout.
+// Only the picture changes. A slow or failed HD request never delays the main player.
+const stage=one('.hero-art'), bar=one('.film-bar'), quality=one('.film-quality');
+const filmPlay=one('.film-play'), filmSound=one('.film-sound'), volume=one('.film-volume');
+const seek=one('.film-seek'), timeLabel=one('.film-time');
+const cc=one('.film-cc'), caption=one('.film-caption');
+let releaseHD=null, hideTimer=0;
+function startHD(){
+  const hd=document.createElement('video');
+  hd.className='film-hd';
+  hd.setAttribute('aria-hidden','true');
+  hd.muted=true;
+  hd.defaultMuted=true;
+  hd.playsInline=true;
+  hd.disablePictureInPicture=true;
+  hd.preload='auto';
+  stage.insertBefore(hd,caption);
+  let showing=false, stopped=false, waiting=false, playing=false;
+  function displayHD(ready){
+    if(showing===ready)return;
+    showing=ready;
+    hd.classList.toggle('synced',ready);
+    quality.textContent=ready?'1080p':'720p';
+  }
+  function playHD(){
+    if(!hd.paused || playing)return;
+    playing=true;
+    hd.play().catch(error=>{
+      if(error.name!=='AbortError')stop();
+    }).finally(()=>{playing=false});
+  }
+  function align(){
+    if(stopped)return;
+    const paused=reel.paused || waiting || reel.seeking || document.hidden;
+    if(paused && !hd.paused)hd.pause();
+    if(reel.seeking || reel.readyState<2 || hd.readyState<1 || hd.seeking){
+      displayHD(false);
+      return;
+    }
+    const drift=reel.currentTime-hd.currentTime;
+    const gap=Math.abs(drift);
+    if(gap>(paused ? .018 : .24)){
+      displayHD(false);
+      hd.currentTime=reel.currentTime;
+      return;
+    }
+    if(!paused)playHD();
+    // Ease out small clock differences instead of repeatedly seeking through a long GOP.
+    const rate=reel.playbackRate*(paused || gap<.015 ? 1 : 1+Math.max(-.12,Math.min(.12,drift*1.6)));
+    if(Math.abs(hd.playbackRate-rate)>.005)hd.playbackRate=rate;
+    const ready=hd.videoHeight===1080 && hd.readyState>=(paused ? 2 : 3);
+    // Do not expose a queued play() or unpainted frame after a seek.
+    displayHD(ready && (paused || (!hd.paused && !playing)) && gap<=(showing?1.5:.75)/reelFps);
+  }
+  function sync(event){
+    if(event.type==='waiting')waiting=true;
+    if(event.type==='playing' || event.type==='seeked')waiting=false;
+    align();
+  }
+  const events=['seeking','seeked','pause','play','waiting','playing'];
+  events.forEach(name=>reel.addEventListener(name,sync));
+  hd.addEventListener('loadedmetadata',align);
+  hd.addEventListener('canplay',align);
+  hd.addEventListener('waiting',()=>displayHD(false));
+  hd.addEventListener('error',stop);
+  const timer=setInterval(align,80);
+  function stop(){
+    if(stopped)return;
+    stopped=true;
+    clearInterval(timer);
+    events.forEach(name=>reel.removeEventListener(name,sync));
+    displayHD(false);
+    hd.pause();
+    hd.removeAttribute('src');
+    hd.load();
+    hd.remove();
+  }
+  hd.src=reel.dataset.fullSrc;
+  // Start in the tap handler even on browsers that ignore preload on mobile.
+  if(!reel.paused)playHD();
+  return stop;
+}
+
+function filmClock(seconds){
+  return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+}
+function updateBar(){
+  if(!expanded)return;
+  if(Number.isFinite(reel.duration))seek.max=reel.duration;
+  seek.value=reel.currentTime;
+  const clock=filmClock(reel.currentTime)+' / '+filmClock(Number(seek.max));
+  timeLabel.textContent=clock;
+  seek.setAttribute('aria-valuetext',clock);
+  filmPlay.classList.toggle('resume',reel.paused);
+  filmPlay.setAttribute('aria-label',reel.paused?'재생':'일시정지');
+}
+function showControls(){
+  if(!expanded)return;
+  clearTimeout(hideTimer);
+  stage.classList.remove('quiet');
+  if(!reel.paused)hideTimer=setTimeout(()=>stage.classList.add('quiet'),2800);
+}
+function drawCaption(){
+  const track=reel.textTracks[0];
+  const on=expanded && cc.getAttribute('aria-pressed')==='true';
+  caption.hidden=!on;
+  if(track)track.mode=on?'hidden':'disabled';
+  caption.textContent=on?Array.from(track?.activeCues||[],cue=>cue.text).join('\n'):'';
+}
+function toggleFilm(){
+  if(!reel.paused){reel.pause();return}
+  stoppedByUser=false;
+  setMode('auto');
+  syncReel();
+}
+filmPlay.addEventListener('click',toggleFilm);
+filmSound.addEventListener('click',toggleSound);
+volume.addEventListener('input',()=>{
+  reel.volume=Number(volume.value);
+  reel.muted=reel.volume===0;
 });
+cc.addEventListener('click',()=>{
+  cc.setAttribute('aria-pressed',String(cc.getAttribute('aria-pressed')!=='true'));
+  drawCaption();
+});
+seek.addEventListener('input',()=>{
+  if(reel.readyState>=1)reel.currentTime=Number(seek.value);
+  updateBar();
+});
+for(const event of ['timeupdate','loadedmetadata','seeked'])reel.addEventListener(event,updateBar);
+for(const event of ['pointermove','pointerdown','focusin','keydown'])stage.addEventListener(event,showControls);
+const mediaSiblings=many('body>header,main>section:not(.hero),body>footer,.hero-inner');
 function endExpansion(){
   if(!expanded)return;
   expanded=false;
+  releaseHD?.();
+  releaseHD=null;
+  clearTimeout(hideTimer);
+  stage.classList.remove('quiet');
+  stage.removeAttribute('tabindex');
   hero.classList.remove('is-expanded');
   reel.classList.remove('expanded');
-  reel.controls=false;
-  reel.tabIndex=-1;
-  exitReel.hidden=true;
+  bar.hidden=exitReel.hidden=true;
+  drawCaption();
   for(const node of mediaSiblings)node.inert=false;
   syncSound();
   expandToggle.focus({preventScroll:true});
   syncReel();
 }
-const mediaSiblings=many('body>header,main>section:not(.hero),body>footer,.hero-inner');
-function fitToWindow(){
-  if(!expanded)return;
-  for(const node of mediaSiblings)node.inert=true;
-  exitReel.hidden=false;
-  exitReel.focus({preventScroll:true});
+function closeFilm(){
+  if(document.fullscreenElement===stage)document.exitFullscreen().catch(endExpansion);
+  else if(document.webkitFullscreenElement===stage)document.webkitExitFullscreen();
+  else endExpansion();
 }
 function expandReel(){
   if(expanded)return;
   expanded=true;
   watchStory();
-  reel.controls=true;
-  reel.tabIndex=0;
   hero.classList.add('is-expanded');
   reel.classList.add('expanded');
+  for(const node of mediaSiblings)node.inert=true;
+  bar.hidden=exitReel.hidden=false;
+  updateBar();syncSound();drawCaption();
+  stage.tabIndex=-1;
+  stage.focus({preventScroll:true});
+  showControls();
+  releaseHD=startHD();
+  // The fixed stage also works on iPhones with video-only native fullscreen.
   try{
-    if(reel.requestFullscreen && document.fullscreenEnabled!==false){
-      reel.requestFullscreen().catch(fitToWindow);
-    }else{
-      // Older WebKit can ignore a native request without firing an error event.
-      fitToWindow();
-      if(reel.webkitEnterFullscreen && reel.webkitSupportsFullscreen){
-        reel.webkitEnterFullscreen();
-      }else if(reel.webkitRequestFullscreen && document.webkitFullscreenEnabled){
-        reel.webkitRequestFullscreen()?.catch(fitToWindow);
-      }
+    if(stage.requestFullscreen && document.fullscreenEnabled!==false){
+      stage.requestFullscreen().catch(()=>{});
+    }else if(stage.webkitRequestFullscreen && document.webkitFullscreenEnabled){
+      stage.webkitRequestFullscreen()?.catch(()=>{});
     }
-  }catch{fitToWindow()}
+  }catch{/* Keep the viewport-sized player. */}
 }
 expandToggle.addEventListener('click',expandReel);
-reel.addEventListener('click',()=>{if(!expanded && hero.classList.contains('has-reel'))expandReel()});
-exitReel.addEventListener('click',endExpansion);
+reel.addEventListener('click',e=>{
+  if(!expanded && hero.classList.contains('has-reel'))expandReel();
+  else if(expanded && e.pointerType!=='touch')toggleFilm();
+  else showControls();
+});
+exitReel.addEventListener('click',closeFilm);
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && !exitReel.hidden && !document.webkitFullscreenElement && !reel.webkitDisplayingFullscreen)endExpansion();
+  if(!expanded || e.altKey || e.ctrlKey || e.metaKey)return;
+  if(e.key==='Escape'){closeFilm();return}
+  if(e.target.matches?.('input'))return;
+  if(e.key==='k'||(e.key===' ' && !e.target.matches?.('button')))toggleFilm();
+  else if(e.key==='m')filmSound.click();
+  else if(e.key==='c')cc.click();
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    if(reel.readyState>=1)reel.currentTime=Math.min(reel.duration,Math.max(0,reel.currentTime+(e.key==='ArrowLeft'?-5:5)));
+  }else return;
+  e.preventDefault();
+  showControls();
 });
 for(const event of ['fullscreenchange','webkitfullscreenchange']){
   document.addEventListener(event,()=>{
     if(!document.fullscreenElement&&!document.webkitFullscreenElement)endExpansion();
   });
 }
-reel.addEventListener('webkitendfullscreen',endExpansion);
-reel.addEventListener('webkitfullscreenerror',fitToWindow);
 reel.addEventListener('pause',()=>{
   if(expanded && allowed() && reel.paused){stoppedByUser=true;setMode('paused')}
+  updateBar();showControls();
 });
 reel.addEventListener('play',()=>{
   if(expanded && mode==='paused'){stoppedByUser=false;setMode('auto')}
+  updateBar();showControls();
 });
 function startReel() {
   const track=document.createElement('track');
   track.kind='captions';track.srclang='ko';track.label='한국어 장면 설명';
   track.src=localMedia('brand') || reel.dataset.captions;
   reel.append(track);
+  track.track.addEventListener('cuechange',drawCaption);
   mediaTools.hidden=false;
   syncSound();
   const requestedSport=new URLSearchParams(location.search).get('sport');
