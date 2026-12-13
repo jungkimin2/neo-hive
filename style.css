@@ -469,52 +469,25 @@ body:has(.hero.is-expanded){overflow:hidden}
 @media(min-width:741px){
  .hero .slide-copy h1{font-size:clamp(54px,6.55vw,114px)}
 }
-/* Fit widely spaced training partners and the brand lockup inside the crop. */
-.hero[data-scene="hyrox"] .showreel{object-position:64% 5%}
-.hero[data-scene="pilates"] .showreel{object-position:70% 50%}
+/* Preserve the handset, app messages and points inside the live picture. */
 @media(min-width:741px){
- .hero:is([data-scene="tennis"],[data-scene="boxing"]).has-reel .showreel{
-   width:62%;height:min(100%,36vw);top:44%;transform:translateY(-50%);
-   mask-image:linear-gradient(90deg,transparent,#000 13%),linear-gradient(0deg,transparent,#000 13% 89%,transparent);
-   mask-composite:intersect;
- }
- .hero:is([data-scene="tennis"],[data-scene="boxing"]).has-reel .hero-art:after{background:linear-gradient(90deg,#040e18 21%,#040e1899 38%,transparent 55%)}
-}
-@media(min-width:741px) and (max-width:1024px){
- .hero[data-scene="closing"].has-reel .showreel,.hero[data-scene="run"].has-reel .showreel{
-   top:43%;height:57vw;transform:translateY(-50%);width:68%;
-   mask-image:linear-gradient(90deg,transparent,#000 29%),linear-gradient(0deg,transparent,#000 15% 95%,transparent);
-   mask-composite:intersect;
- }
- .hero[data-scene="hyrox"] .showreel{object-position:66% 0}
-}
-@media(max-width:740px){
- .hero:is([data-scene="tennis"],[data-scene="boxing"]) .showreel{height:min(100%,66vw)}
- .hero[data-scene="closing"].has-reel .hero-art:after{background:linear-gradient(0deg,#040e18 0%,#040e185c 14%,transparent 27%)}
-}
-
-
-
-/* Preserve the handset, Korean messages and actors inside the live picture. */
-@media(min-width:741px){
- .hero:is([data-scene="home"],[data-scene="reward"],[data-scene="chat"],[data-scene="promise"],[data-scene="closing"]).has-reel .showreel{
+ .hero .sports button{min-width:34px}
+ .hero.has-reel:not(.is-expanded):is([data-scene="home"],[data-scene="reward"],[data-scene="chat"],[data-scene="closing"]) .showreel{
    width:68%;height:min(100%,53vw);top:47%;transform:translateY(-50%);object-position:38% center;
    mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(0deg,transparent,#000 10% 99%,transparent);mask-composite:intersect;
  }
- .hero:is([data-scene="home"],[data-scene="reward"],[data-scene="chat"],[data-scene="promise"],[data-scene="closing"]).has-reel .hero-art:after{
+ .hero.has-reel:not(.is-expanded):is([data-scene="home"],[data-scene="reward"],[data-scene="chat"],[data-scene="closing"]) .hero-art:after{
    background:linear-gradient(90deg,#040e18 19%,#040e1894 35%,transparent 54%),linear-gradient(0deg,#040e18 0%,#040e1888 11%,transparent 23%)
  }
- .hero:is([data-scene="meeting"],[data-scene="together"]).has-reel .showreel{width:68%;object-position:43% center}
- .hero .sports button{min-width:34px}
 }
 @media(max-width:740px){
- .hero:is([data-scene="home"],[data-scene="reward"],[data-scene="chat"],[data-scene="promise"],[data-scene="closing"]).has-reel .hero-art:after{
-   background:linear-gradient(0deg,#040e18 0%,#040e18cc 11%,#040e1800 23%)
- }
- .hero:is([data-scene="home"],[data-scene="reward"],[data-scene="chat"],[data-scene="promise"],[data-scene="closing"]).has-reel .showreel{
-   height:92%;mask-image:linear-gradient(0deg,transparent,#000 12%);
- }
  .hero.has-reel .scene-label{white-space:nowrap}
+ .hero.has-reel:not(.is-expanded):is([data-scene="home"],[data-scene="market"],[data-scene="reward"],[data-scene="chat"],[data-scene="closing"]) .showreel{
+   height:calc(100% - 52px);object-position:center;mask-image:linear-gradient(0deg,transparent,#000 6%);
+ }
+ .hero.has-reel:not(.is-expanded):is([data-scene="home"],[data-scene="market"],[data-scene="reward"],[data-scene="chat"],[data-scene="closing"]) .hero-art:after{
+   background:linear-gradient(0deg,#040e18 0%,#040e18c9 10%,transparent 18%)
+ }
 }
 
 
@@ -621,36 +594,72 @@ body:has(.hero.is-expanded){overflow:hidden}
  .hero-main{padding-block:clamp(32px,3.1vw,70px)}
  .hero-tools{margin-top:19px}
  .hero .stores{margin-top:clamp(23px,2vw,36px)}
- .hero:is([data-scene="meeting"],[data-scene="together"],[data-scene="promise"]).has-reel .showreel{object-position:46% center}
  .hero.has-reel .hero-art:after{background:linear-gradient(90deg,#040e18 4%,#040e18d6 30%,#040e1814 54%,transparent 75%),linear-gradient(0deg,#040e18 0%,#040e18c4 8%,transparent 27%)}
 }
 @media(min-width:741px) and (max-width:1024px){
- .hero:is([data-scene="meeting"],[data-scene="together"],[data-scene="promise"],[data-scene="opening"],[data-scene="solo"],[data-scene="chat"],[data-scene="reward"],[data-scene="home"]).has-reel .showreel{width:67%;height:51vw;top:44%;transform:translateY(-50%);object-position:41% center;mask-image:linear-gradient(90deg,transparent,#000 21%),linear-gradient(0deg,transparent,#000 14% 91%,transparent);mask-composite:intersect}
+ .hero.has-reel:not(.is-expanded):is([data-scene="opening"],[data-scene="solo"],[data-scene="chat"],[data-scene="reward"],[data-scene="home"]) .showreel{width:67%;height:51vw;top:44%;transform:translateY(-50%);object-position:41% center;mask-image:linear-gradient(90deg,transparent,#000 21%),linear-gradient(0deg,transparent,#000 14% 91%,transparent);mask-composite:intersect}
 }
 @media(max-width:740px){
  .hero-main{padding-top:calc(var(--photoh) - 42px)}
  .hero .kicker{margin-bottom:21px}
  .hero.has-reel .hero-art:after{background:linear-gradient(0deg,#040e18 1%,#040e18c9 12%,#040e1800 25%)}
  .hero .showreel{height:92%}
- .hero:is([data-scene="promise"],[data-scene="meeting"],[data-scene="together"]).has-reel .showreel{height:87%;mask-image:linear-gradient(0deg,transparent,#000 15%)}
 }
 @media(max-width:470px){.scene-en{display:none}}
 @media(max-width:365px){.hero .slide-copy p{font-size:4.1vw}.kicker .scene-label{font-size:13px}}
 
-
-/* Doubles partners appear at opposite sides of the source frame. */
+/* Reserve the category bar below the 1-day pass, including its conditions. */
 @media(min-width:741px){
- .hero:is([data-scene="tennis"],[data-scene="table"],[data-scene="pilates"]).has-reel .showreel{
-  width:62%;height:min(100%,35vw);top:44%;transform:translateY(-50%);object-position:50% center;
-  mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(0deg,transparent,#000 12% 91%,transparent);
-  mask-composite:intersect;
+ .hero.has-reel:not(.is-expanded)[data-scene="market"] .hero-art{
+   container-type:size;--sport-bar:clamp(88px,7.7vw,124px)
  }
- .hero:is([data-scene="tennis"],[data-scene="table"],[data-scene="pilates"]).has-reel .hero-art:after{background:linear-gradient(90deg,#040e18 21%,#040e1899 38%,transparent 52%)}
+ .hero.has-reel:not(.is-expanded)[data-scene="market"] .showreel{
+   left:68%;top:calc((100% - var(--sport-bar)) / 2);transform:translate(-50%,-50%);
+   width:64%;width:min(64%,(100cqh - var(--sport-bar)) * 16 / 9);
+   height:min(49vw,100% - var(--sport-bar));object-position:center;
+   mask-image:linear-gradient(90deg,transparent,#000 20% 88%,transparent),linear-gradient(0deg,transparent,#000 4% 96%,transparent);
+   mask-composite:intersect
+ }
+ .hero.has-reel:not(.is-expanded)[data-scene="market"] .hero-art:after{
+   background:linear-gradient(90deg,#040e18 13%,#040e18a8 36%,transparent 52%)
+ }
+}
+
+/* Keep the riverside framing steady across chapter label changes. */
+@media(min-width:741px){
+ .hero.has-reel:not(.is-expanded):is([data-scene="meeting"],[data-scene="together"],[data-scene="promise"],[data-scene="gym"],[data-scene="run"]) .showreel{
+   width:66%;height:min(44vw,88%);top:44%;transform:translateY(-50%);object-position:50% 50%;
+   mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(0deg,transparent,#000 10% 94%,transparent);
+   mask-composite:intersect;
+ }
 }
 @media(max-width:740px){
- .hero:is([data-scene="tennis"],[data-scene="table"],[data-scene="pilates"]).has-reel .showreel{
-  height:min(100%,62vw);top:3%;object-position:50% center;mask-image:linear-gradient(0deg,transparent,#000 16% 98%,transparent);
+ .hero.has-reel:not(.is-expanded):is([data-scene="meeting"],[data-scene="together"],[data-scene="promise"]) .showreel{
+   height:min(67vw,100% - 52px);object-position:center;mask-image:linear-gradient(0deg,transparent,#000 12%)
  }
- .hero:is([data-scene="tennis"],[data-scene="table"],[data-scene="pilates"]).has-reel .hero-art:after{background:linear-gradient(0deg,#040e18 3%,transparent 18%)}
+}
+
+/* Show the full group across the 16:9 frame, above the controls and categories. */
+@media(min-width:741px){
+ .hero.has-reel:not(.is-expanded):is([data-scene="hyrox"],[data-scene="yoga"],[data-scene="tennis"]) .showreel{
+   --sport-bar:clamp(88px,7.7vw,124px);
+   width:62%;height:min(34.875vw,100% - var(--sport-bar));
+   top:calc((100% - var(--sport-bar)) / 2);transform:translateY(-50%);
+   object-fit:contain;object-position:center;
+   mask-image:linear-gradient(90deg,transparent,#000 11%),linear-gradient(0deg,transparent,#000 10% 93%,transparent);
+   mask-composite:intersect;
+ }
+ .hero.has-reel:not(.is-expanded):is([data-scene="hyrox"],[data-scene="yoga"],[data-scene="tennis"]) .hero-art:after{
+   background:linear-gradient(90deg,#040e18 24%,#040e18bd 38%,transparent 53%)
+ }
+}
+@media(max-width:740px){
+ .hero.has-reel:not(.is-expanded):is([data-scene="hyrox"],[data-scene="yoga"],[data-scene="tennis"]) .showreel{
+   width:100%;height:min(56.25vw,100% - 56px);top:calc((100% - 52px) / 2);transform:translateY(-50%);
+   object-fit:contain;object-position:center;mask-image:linear-gradient(0deg,transparent,#000 9% 95%,transparent);
+ }
+ .hero.has-reel:not(.is-expanded):is([data-scene="hyrox"],[data-scene="yoga"],[data-scene="tennis"]) .hero-art:after{
+   background:linear-gradient(0deg,#040e18 3%,transparent 17%)
+ }
  .hero .hero-art img[src$="tennis.webp"]{object-position:50% center}
 }

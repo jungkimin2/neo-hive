@@ -27,7 +27,7 @@ const watchSections = new IntersectionObserver(entries => {
 }, { rootMargin: '-20% 0px -60%' });
 navLinks.forEach(a => watchSections.observe(one(a.hash)));
 
-// Keep sports, the main reel and the invitation in one consistent order.
+// Buttons, photos and invitation options share display order. Film cuts are keyed separately.
 const sports = [
   ['오늘 운동,','같이 할래요?','함께할 땐 팀으로, 혼자 할 땐 내 페이스로.','함께 운동하고, 함께 성장하는 커뮤니티.','같이 달릴래요?','목요일 저녁 7시','한강공원'],
   ['하이록스,','함께 도전해요.','러닝과 썰매 밀기를 번갈아 가며','서로의 페이스에 맞춰 완주를 준비해요.','하이록스 같이 준비해요!','토요일 오전 9시','동네 트레이닝 센터'],
@@ -47,29 +47,39 @@ const mediaTools=one('.hero-tools'),soundToggle=one('.sound-toggle');
 const expandToggle=one('.expand-toggle'),exitReel=one('.exit-reel');
 let expanded=false, includeEnding=false;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const starts=sportsButtons.map(btn=>Number(btn.dataset.frame)/24);
-const soloStart=1081/24;
-const storyChapters = [
-  ['opening','운동 메이트',72], ['home','팀 만들기',163], ['chat','팀방에서 약속',264],
-  ['meeting','첫 만남',348], ['together','함께 운동',420], ['reward','핏포인트 적립',492],
-  ['promise','다음 약속',600], ['solo','혼자 하는 날',1141], ['home','개인 운동하기',1189],
-  ['solo','개인 운동',1261], ['reward','핏포인트 적립',1321], ['closing','네오하이브',1440], ['epilogue','한강 러닝 후',Infinity]
-];
+const reelFps=24;
+const storyChapters=JSON.parse(one('#reel-chapters').textContent);
+const clips=new Map();
+storyChapters.forEach(([start,scene,label],i)=>{
+  if(label)return;
+  const button=sportsButtons.find(btn=>btn.dataset.scene===scene);
+  const end=storyChapters[i+1][0];
+  if(button){
+    button.dataset.frame=String(start);
+    clips.set(scene,{start,end,index:sportsButtons.indexOf(button)});
+  }
+});
 function storyLabel(clock){
-  const frame=Math.round(clock*24);
-  showLabel(-1-storyChapters.findIndex(([, ,end])=>frame<end));
+  const frame=Math.round(clock*reelFps);
+  // Search by frame, never by the order of the nine category buttons.
+  let i=0;
+  while(i+1<storyChapters.length && storyChapters[i+1][0]<=frame)i++;
+  const [,scene,label]=storyChapters[i];
+  if(label){showLabel(-1-i);return}
+  index=clips.get(scene).index;
+  showLabel(index);
 }
 const pauseForData=!!navigator.connection?.saveData;
 let index=0, customInvite=false, lastShown=null, selectedSport=false;
-let mode='photo', visible=true, stopAt=null, frameRequest=0;
+let mode='photo', visible=true, activeClip=null, frameRequest=0;
 let pendingSeek=null, stoppedByUser=false;
 function showLabel(i) {
   if(lastShown===i)return;
   lastShown=i;
   const current=sportsButtons[i];
   const chapter=storyChapters[-i-1];
-  hero.dataset.scene=current?.dataset.scene || chapter[0];
-  one('.scene-label').textContent=current?.textContent.trim() || chapter[1];
+  hero.dataset.scene=current?.dataset.scene || chapter[1];
+  one('.scene-label').textContent=current?.textContent.trim() || chapter[2];
   one('.scene-en').textContent=current?.dataset.en || 'NEOHIVE';
   sportsButtons.forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i));
 }
@@ -96,33 +106,38 @@ function setMode(state) {
 function settle() {
   reel.pause();
   pendingSeek=null;
+  activeClip=null;
   setMode('photo');
   choosePhoto(index);showLabel(index);
 }
 function followFrame(clock) {
-  if(mode==='clip' && !reel.seeking && clock>=stopAt-(reel.requestVideoFrameCallback ? .105 : .24)){settle();return}
+  if(reel.seeking || pendingSeek!==null)return;
+  if(mode==='clip'){
+    // A queued callback can still describe the old shot just after a new seek.
+    const frame=Math.round(clock*reelFps);
+    if(frame>=activeClip.end-1 && reel.currentTime*reelFps>=activeClip.end-1.5)settle();
+    return;
+  }
   if(mode!=='auto')return;
-  // The untouched, silent preview loops at the logo. An active viewer gets the extra scene.
-  if(!includeEnding && clock>=60 && !reel.seeking){reel.currentTime=0;return}
-  clock=Math.round(clock*24)/24;
-  if(clock<starts[0]||clock>=soloStart){storyLabel(clock);return}
-  const i=starts.findLastIndex(start=>clock>=start);
-  if(i>=0){index=i;showLabel(i)}
+  // The silent preview loops at the logo. An active viewer gets the extra scene.
+  if(!includeEnding && clock>=60){reel.currentTime=0;return}
+  storyLabel(clock);
 }
-// Listen to presented frames so the label changes on the actual cut, even after a seek.
-if(reel.requestVideoFrameCallback) {
-  const onFrame=(_now,meta)=>{
-    followFrame(meta.mediaTime);
-    if(!reel.paused) frameRequest=reel.requestVideoFrameCallback(onFrame);
-  };
-  reel.addEventListener('playing',()=>{
-    reel.cancelVideoFrameCallback(frameRequest);
-    frameRequest=reel.requestVideoFrameCallback(onFrame);
-  });
-  reel.addEventListener('pause',()=>reel.cancelVideoFrameCallback(frameRequest));
-}else{
-  reel.addEventListener('timeupdate',()=>followFrame(reel.currentTime));
+// Poll only during playback on browsers without video frame callbacks.
+const frameUpdates=typeof reel.requestVideoFrameCallback==='function';
+function scheduleFrame(){
+  frameRequest=frameUpdates ? reel.requestVideoFrameCallback(onFrame) : requestAnimationFrame(onFrame);
 }
+function cancelFrame(){
+  if(frameUpdates)reel.cancelVideoFrameCallback(frameRequest);
+  else cancelAnimationFrame(frameRequest);
+}
+function onFrame(_now,meta){
+  followFrame(meta?.mediaTime ?? reel.currentTime);
+  if(!reel.paused)scheduleFrame();
+}
+reel.addEventListener('playing',()=>{cancelFrame();scheduleFrame()});
+reel.addEventListener('pause',cancelFrame);
 function applySeek() {
   if(pendingSeek==null||reel.readyState<1)return;
   reel.currentTime=pendingSeek; pendingSeek=null;
@@ -146,9 +161,10 @@ function setSport(n, focus=false, previewClip=true) {
   copyFor(index);showLabel(index);choosePhoto(index);
   if(focus)sportsButtons[index].focus({preventScroll:true});
   if(!customInvite){sportSelect.selectedIndex=index;fillExample()}
-  if(previewClip && !reduceMotion.matches && !pauseForData && !reel.error && !stoppedByUser){
-    stopAt=starts[index+1]??soloStart;
-    pendingSeek=starts[index]+0.006;
+  const clip=clips.get(sportsButtons[index].dataset.scene);
+  if(clip && previewClip && !reduceMotion.matches && !pauseForData && !reel.error && !stoppedByUser){
+    activeClip=clip;
+    pendingSeek=clip.start/reelFps+0.006;
     setMode('clip');syncReel();
   }else{settle()}
 }
@@ -172,7 +188,11 @@ reel.addEventListener('volumechange',syncSound);
 function watchStory(){
   includeEnding=true;
   if(mode==='photo'||mode==='clip'){
-    if(mode==='photo')pendingSeek=selectedSport?starts[index]+.006:0;
+    if(mode==='photo'){
+      const clip=selectedSport && clips.get(sportsButtons[index].dataset.scene);
+      pendingSeek=clip ? clip.start/reelFps+.006 : 0;
+      storyLabel(pendingSeek);
+    }
     stoppedByUser=false;
     copyFor(0);
     setMode('auto');
@@ -252,7 +272,7 @@ reel.addEventListener('play',()=>{
 function startReel() {
   const track=document.createElement('track');
   track.kind='captions';track.srclang='ko';track.label='한국어 장면 설명';
-  track.src=localMedia('brand')||'assets/brand.ko.vtt';
+  track.src=localMedia('brand') || reel.dataset.captions;
   reel.append(track);
   mediaTools.hidden=false;
   syncSound();
