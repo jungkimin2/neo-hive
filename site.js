@@ -59,7 +59,11 @@ storyChapters.forEach(([start,scene,label],i)=>{
     clips.set(scene,{start,end,index:sportsButtons.indexOf(button)});
   }
 });
+const filmContext=one('.film-context');
 function storyLabel(clock){
+  // The cookie title moves with the fixed signature. Never toggle the logo itself.
+  const hideContext=clock<60 || clock>=62.3;
+  if(filmContext.hidden!==hideContext)filmContext.hidden=hideContext;
   const frame=Math.round(clock*reelFps);
   // Search by frame, never by the order of the nine category buttons.
   let i=0;
@@ -101,7 +105,7 @@ function setMode(state) {
   motionToggle.classList.toggle('resume',!playing);
   motionToggle.title=playing?'영상 일시정지':'영상 재생';
   motionToggle.setAttribute('aria-label',motionToggle.title);
-  if(mode==='photo')hero.classList.remove('has-reel');
+  if(mode==='photo'){hero.classList.remove('has-reel');filmContext.hidden=true}
 }
 function settle() {
   reel.pause();

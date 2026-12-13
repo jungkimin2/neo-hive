@@ -447,6 +447,32 @@ body:has(.hero.is-expanded){overflow:hidden}
  .film-bar{gap:3px;font-size:14px;padding:26px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 }
 
+/* One persistent signature above both pictures, independent of their crops and the control bar. */
+.film-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none}
+.hero:not(.has-reel):not(.is-expanded) .film-overlay{display:none}
+.film-brand{
+  position:absolute;left:41%;top:clamp(21px,2.4vw,48px);width:clamp(104px,9.8vw,186px);
+  filter:drop-shadow(0 1px 2px #01121ee0) drop-shadow(0 1px 7px #02141e75);
+}
+.film-brand::before{
+  content:"";display:block;aspect-ratio:3.84;
+  background:url("assets/mark.webp") left center / 26% auto no-repeat,
+             url("assets/wordmark.png") right center / 74% auto no-repeat;
+}
+.film-context{display:block;margin:.38em 0 0 5%;white-space:nowrap;color:#fff;font-size:clamp(13px,1.35vw,24px);font-weight:720;letter-spacing:-.03em;line-height:1.2}
+@media(max-width:740px){
+  .film-brand{left:3.6%;top:5%;width:clamp(80px,18%,106px)}
+}
+/* Follow the visible 16:9 picture, including portrait and ultrawide letterboxing. */
+.hero.is-expanded .hero-art{container-type:size}
+.hero.is-expanded .film-overlay{
+  margin:auto;width:min(100%,177.777778vh);height:min(100%,56.25vw);
+  width:min(100%,177.777778cqh);height:min(100%,56.25cqw);
+}
+.hero.is-expanded .film-brand{left:3.7%;top:5%;width:clamp(68px,13.5%,285px)}
+.hero.is-expanded .film-context{font-size:clamp(11px,min(2.1cqw,3.73cqh),42px)}
+.film-caption,.film-bar{z-index:2}
+
 /* Leave a full row of space above the pinned app navigation in the preview. */
 #step-home .screen-top{min-height:31px}
 #step-home .center-box{padding:10px 12px;margin-top:7px}
