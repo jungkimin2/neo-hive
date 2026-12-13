@@ -27,7 +27,7 @@ const watchSections = new IntersectionObserver(entries => {
 }, { rootMargin: '-20% 0px -60%' });
 navLinks.forEach(a => watchSections.observe(one(a.hash)));
 
-// Keep sports, the muted reel and the invitation in one consistent order.
+// Keep sports, the main reel and the invitation in one consistent order.
 const sports = [
   ['오늘 운동,','같이 할래요?','함께할 땐 팀으로, 혼자 할 땐 내 페이스로.','함께 운동하고, 함께 성장하는 커뮤니티.','같이 달릴래요?','목요일 저녁 7시','한강공원'],
   ['하이록스,','함께 도전해요.','러닝과 썰매 밀기를 번갈아 가며','서로의 페이스에 맞춰 완주를 준비해요.','하이록스 같이 준비해요!','토요일 오전 9시','동네 트레이닝 센터'],
@@ -43,6 +43,9 @@ const sportsButtons=many('.sports button');
 const photos=many('.hero-art img');
 const hero=one('.hero'), copy=one('.slide-copy'), sportSelect=one('#sport');
 const reel=one('.showreel'), motionToggle=one('.motion-toggle');
+const mediaTools=one('.hero-tools'),soundToggle=one('.sound-toggle');
+const expandToggle=one('.expand-toggle'),exitReel=one('.exit-reel');
+let expanded=false, includeEnding=false;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const starts=sportsButtons.map(btn=>Number(btn.dataset.frame)/24);
 const soloStart=1081/24;
@@ -50,14 +53,14 @@ const storyChapters = [
   ['opening','운동 메이트',72], ['home','팀 만들기',163], ['chat','팀방에서 약속',264],
   ['meeting','첫 만남',348], ['together','함께 운동',420], ['reward','핏포인트 적립',492],
   ['promise','다음 약속',600], ['solo','혼자 하는 날',1141], ['home','개인 운동하기',1189],
-  ['solo','개인 운동',1261], ['reward','핏포인트 적립',1321], ['closing','네오하이브',Infinity]
+  ['solo','개인 운동',1261], ['reward','핏포인트 적립',1321], ['closing','네오하이브',1440], ['epilogue','한강 러닝 후',Infinity]
 ];
 function storyLabel(clock){
   const frame=Math.round(clock*24);
   showLabel(-1-storyChapters.findIndex(([, ,end])=>frame<end));
 }
 const pauseForData=!!navigator.connection?.saveData;
-let index=0, customInvite=false, lastShown=null;
+let index=0, customInvite=false, lastShown=null, selectedSport=false;
 let mode='photo', visible=true, stopAt=null, frameRequest=0;
 let pendingSeek=null, stoppedByUser=false;
 function showLabel(i) {
@@ -86,7 +89,8 @@ function setMode(state) {
   mode=state;
   const playing=mode==='auto'||mode==='clip';
   motionToggle.classList.toggle('resume',!playing);
-  motionToggle.setAttribute('aria-label',playing?'배경 영상 일시정지':'배경 영상 재생');
+  motionToggle.title=playing?'영상 일시정지':'영상 재생';
+  motionToggle.setAttribute('aria-label',motionToggle.title);
   if(mode==='photo')hero.classList.remove('has-reel');
 }
 function settle() {
@@ -98,6 +102,8 @@ function settle() {
 function followFrame(clock) {
   if(mode==='clip' && !reel.seeking && clock>=stopAt-(reel.requestVideoFrameCallback ? .105 : .24)){settle();return}
   if(mode!=='auto')return;
+  // The untouched, silent preview loops at the logo. An active viewer gets the extra scene.
+  if(!includeEnding && clock>=60 && !reel.seeking){reel.currentTime=0;return}
   clock=Math.round(clock*24)/24;
   if(clock<starts[0]||clock>=soloStart){storyLabel(clock);return}
   const i=starts.findLastIndex(start=>clock>=start);
@@ -122,11 +128,10 @@ function applySeek() {
   reel.currentTime=pendingSeek; pendingSeek=null;
 }
 reel.addEventListener('loadedmetadata',applySeek);
-function allowed(){return visible && !document.hidden && !one('dialog[open]')}
+function allowed(){return (visible || expanded) && !document.hidden && !one('dialog[open]')}
 function syncReel(){
   if(!allowed() || !['auto','clip'].includes(mode)){reel.pause();return}
   if(!reel.hasAttribute('src'))reel.src=reel.dataset.src;
-  reel.muted=true;
   applySeek();
   reel.play().catch(error=>{
     if(error.name==='AbortError'||!allowed())return;
@@ -134,8 +139,9 @@ function syncReel(){
   });
 }
 reel.addEventListener('playing',()=>{if(mode==='auto'||mode==='clip')hero.classList.add('has-reel')});
-reel.addEventListener('error',()=>{settle();motionToggle.hidden=true});
+reel.addEventListener('error',()=>{settle();mediaTools.hidden=true});
 function setSport(n, focus=false, previewClip=true) {
+  selectedSport=true;
   index=(n+sports.length)%sports.length;
   copyFor(index);showLabel(index);choosePhoto(index);
   if(focus)sportsButtons[index].focus({preventScroll:true});
@@ -155,8 +161,101 @@ motionToggle.addEventListener('click',()=>{
   copyFor(0);
   setMode('auto');syncReel();
 });
+// Inline sound and fullscreen share one media element, including playback position and volume.
+function syncSound(){
+  const audible=!reel.muted && reel.volume>0;
+  soundToggle.setAttribute('aria-pressed',String(audible));
+  soundToggle.title=audible?'소리 끄기':'소리 켜기';
+  soundToggle.setAttribute('aria-label',soundToggle.title);
+}
+reel.addEventListener('volumechange',syncSound);
+function watchStory(){
+  includeEnding=true;
+  if(mode==='photo'||mode==='clip'){
+    if(mode==='photo')pendingSeek=selectedSport?starts[index]+.006:0;
+    stoppedByUser=false;
+    copyFor(0);
+    setMode('auto');
+  }
+  // A user gesture can resume playback blocked by the browser, but respect a manual pause.
+  if(mode==='auto' && reel.paused)syncReel();
+}
+soundToggle.addEventListener('click',()=>{
+  if(reel.muted||reel.volume===0){
+    if(reel.volume===0)reel.volume=1;
+    reel.muted=false;
+    watchStory();
+  }else reel.muted=true;
+  syncSound();
+});
+function endExpansion(){
+  if(!expanded)return;
+  expanded=false;
+  hero.classList.remove('is-expanded');
+  reel.classList.remove('expanded');
+  reel.controls=false;
+  reel.tabIndex=-1;
+  exitReel.hidden=true;
+  for(const node of mediaSiblings)node.inert=false;
+  syncSound();
+  expandToggle.focus({preventScroll:true});
+  syncReel();
+}
+const mediaSiblings=many('body>header,main>section:not(.hero),body>footer,.hero-inner');
+function fitToWindow(){
+  if(!expanded)return;
+  for(const node of mediaSiblings)node.inert=true;
+  exitReel.hidden=false;
+  exitReel.focus({preventScroll:true});
+}
+function expandReel(){
+  if(expanded)return;
+  expanded=true;
+  watchStory();
+  reel.controls=true;
+  reel.tabIndex=0;
+  hero.classList.add('is-expanded');
+  reel.classList.add('expanded');
+  try{
+    if(reel.requestFullscreen && document.fullscreenEnabled!==false){
+      reel.requestFullscreen().catch(fitToWindow);
+    }else{
+      // Older WebKit can ignore a native request without firing an error event.
+      fitToWindow();
+      if(reel.webkitEnterFullscreen && reel.webkitSupportsFullscreen){
+        reel.webkitEnterFullscreen();
+      }else if(reel.webkitRequestFullscreen && document.webkitFullscreenEnabled){
+        reel.webkitRequestFullscreen()?.catch(fitToWindow);
+      }
+    }
+  }catch{fitToWindow()}
+}
+expandToggle.addEventListener('click',expandReel);
+reel.addEventListener('click',()=>{if(!expanded && hero.classList.contains('has-reel'))expandReel()});
+exitReel.addEventListener('click',endExpansion);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !exitReel.hidden && !document.webkitFullscreenElement && !reel.webkitDisplayingFullscreen)endExpansion();
+});
+for(const event of ['fullscreenchange','webkitfullscreenchange']){
+  document.addEventListener(event,()=>{
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement)endExpansion();
+  });
+}
+reel.addEventListener('webkitendfullscreen',endExpansion);
+reel.addEventListener('webkitfullscreenerror',fitToWindow);
+reel.addEventListener('pause',()=>{
+  if(expanded && allowed() && reel.paused){stoppedByUser=true;setMode('paused')}
+});
+reel.addEventListener('play',()=>{
+  if(expanded && mode==='paused'){stoppedByUser=false;setMode('auto')}
+});
 function startReel() {
-  motionToggle.hidden=false;
+  const track=document.createElement('track');
+  track.kind='captions';track.srclang='ko';track.label='한국어 장면 설명';
+  track.src=localMedia('brand')||'assets/brand.ko.vtt';
+  reel.append(track);
+  mediaTools.hidden=false;
+  syncSound();
   const requestedSport=new URLSearchParams(location.search).get('sport');
   const initial=sportsButtons.findIndex(btn=>btn.dataset.scene===requestedSport);
   if(initial>=0){setSport(initial,false,false);return}
@@ -193,7 +292,7 @@ function onSwipe(surface, move) {
     if(Math.abs(dx)>Math.max(48,Math.abs(dy)*1.6))move(-Math.sign(dx));
   },{passive:true});
 }
-onSwipe(hero,step=>setSport(index+step));
+onSwipe(hero,step=>{if(!expanded)setSport(index+step)});
 
 // App snapshots use example data only.
 const steps = many('.step');
@@ -315,21 +414,16 @@ many('dialog').forEach(dialog=>{
   });
 });
 const film=one('#movie'),video=one('#movie video');
-many('[data-film]').forEach(button=>button.addEventListener('click',()=>{
-  const key=button.dataset.film;
-  const caption=key==='brand'?'NEOHIVE · 1:10':'네오 스마트 NFC 사용법';
-  film.classList.toggle('wide-film',key==='brand');
-  one('.movie-head b').textContent=caption;
-  film.setAttribute('aria-label',key==='brand'?'네오하이브 브랜드 필름':caption);
-  video.poster='assets/'+key+'.jpg';
-  video.src='assets/'+key+'.mp4';
+one('[data-film="smart"]').addEventListener('click',()=>{
+  video.poster='assets/smart.jpg';
+  video.src='assets/smart.mp4';
   const track=document.createElement('track');
   track.kind='captions';track.srclang='ko';track.label='한국어 장면 설명';
-  track.src=localMedia(key) || 'assets/'+key+'.ko.vtt';
+  track.src=localMedia('smart') || 'assets/smart.ko.vtt';
   video.replaceChildren(track);
   film.showModal();
   video.play().catch(()=>{ /* the native play control stays available */ });
-}));
+});
 film.addEventListener('close',()=>{
   video.pause();video.removeAttribute('src');video.replaceChildren();video.load();
 });

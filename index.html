@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.webp" type="image/webp">
   <link rel="preload" as="image" href="assets/run.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=aaea2c45fb">
-  <link rel="preload" as="script" href="site.js?v=7921be32e6">
+  <link rel="stylesheet" href="style.css?v=d6c7fa059e">
+  <link rel="preload" as="script" href="site.js?v=62ebf2dcdc">
 </head>
 <body id="top">
 <a class="skip" href="#intro">본문으로 이동</a>
@@ -42,7 +42,7 @@
 </header>
 <main>
   <section class="hero" aria-label="운동으로 이어지는 커뮤니티" aria-roledescription="슬라이드 쇼">
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art">
       <img src="assets/run.webp" alt="" class="active" fetchpriority="high" width="1774" height="887">
       <img src="assets/hyrox.webp" alt="" fetchpriority="low" width="1774" height="887">
       <img src="assets/gym.webp" alt="" fetchpriority="low" width="1774" height="887">
@@ -52,7 +52,8 @@
       <img src="assets/tennis.webp" alt="" fetchpriority="low" width="1920" height="1080">
       <img src="assets/table.webp" alt="" fetchpriority="low" width="1774" height="887">
       <img src="assets/boxing.webp" alt="" fetchpriority="low" width="1774" height="887">
-      <video class="showreel" muted playsinline loop preload="none" data-src="assets/hero.mp4" disablepictureinpicture tabindex="-1"></video>
+      <video id="brand-reel" class="showreel" muted playsinline loop preload="none" data-src="assets/hero.mp4?v=81f4b4f16a" disablepictureinpicture aria-label="네오하이브 홍보 영상" tabindex="-1"></video>
+      <button class="exit-reel round" type="button" hidden aria-label="전체 화면 닫기"><svg aria-hidden="true" focusable="false" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
     </div>
     <div class="hero-inner frame">
       <div class="hero-main">
@@ -65,9 +66,10 @@
   <a class="store" href="https://apps.apple.com/kr/app/id6747381646" target="_blank" rel="noopener" aria-label="App Store에서 네오하이브 보기 (새 창)"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-apple" viewBox="0 0 16 16"> <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/> <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/> </svg> App Store</a>
   <a class="store" href="https://play.google.com/store/apps/details?id=com.neohiveapp" target="_blank" rel="noopener" aria-label="Google Play에서 네오하이브 보기 (새 창)"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-google-play" viewBox="0 0 16 16"> <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/> </svg> Google Play</a>
 </div>
-        <div class="hero-tools">
-        <button type="button" class="motion-toggle" aria-label="배경 영상 일시정지" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg><svg aria-hidden="true" focusable="false" class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></button>
-        <button type="button" class="watch-brand" data-film="brand" aria-label="네오하이브 브랜드 필름 재생"><span><svg aria-hidden="true" focusable="false" class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></span><b>소리와 함께 보기</b><small>1:10</small></button>
+        <div class="hero-tools" role="group" aria-label="홍보 영상 제어" hidden>
+          <button type="button" class="motion-toggle" aria-controls="brand-reel" aria-label="영상 일시정지"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg><svg aria-hidden="true" focusable="false" class="lucide lucide-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polygon points="6 3 20 12 6 21 6 3" /> </svg></button>
+          <button type="button" class="sound-toggle" aria-controls="brand-reel" aria-label="소리 켜기" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></svg><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg></button>
+          <button type="button" class="expand-toggle" aria-controls="brand-reel" aria-label="영상 전체 화면으로 보기" title="전체 화면으로 보기"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
         </div>
       </div>
       <div class="hero-foot">
@@ -98,7 +100,7 @@
         <div class="steps" aria-label="이용 순서">
           <button class="step is-on" aria-pressed="true" aria-controls="step-home"><span>01</span><strong>운동 메이트를 만나는 첫걸음</strong><svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg><span>홈에서 ‘팀 만들기’를 눌러 운동할 시간과 하고 싶은 운동을 팀 이름에 적어 보세요. 혼자 하는 날엔 바로 아래 ‘개인 운동하기’를 선택하세요.</span></button>
           <button class="step" aria-pressed="false" aria-controls="step-time"><span>02</span><strong>팀방에서 약속 잡기</strong><svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg><span>운동할 시간을 제안하고 팀원들의 응답을 확인하세요. 약속한 날에는 지원 시설에서 QR 또는 NFC로 체크인해요.</span></button>
-          <button class="step" aria-pressed="false" aria-controls="step-report"><span>03</span><strong>내 기록과 핏포인트 확인하기</strong><svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg><span>주간 운동 기록과 미션으로 받은 핏포인트를 확인해 보세요. 핏포인트는 내 계정에 쌓여서 지점을 옮겨도 그대로예요.</span></button>
+          <button class="step" aria-pressed="false" aria-controls="step-report"><span>03</span><strong>내 기록과 핏포인트 확인하기</strong><svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg><span>주간 운동 기록과 미션으로 받은 핏포인트를 확인해 보세요. 그동안 모은 포인트로 네오마켓에서 제휴 센터의 혜택권을 신청할 수 있어요.</span></button>
         </div>
       </div>
       <div class="device-stage">
@@ -153,19 +155,26 @@
   <section id="fitpoints" aria-labelledby="fitpoints-title">
     <div class="frame point-banner">
       <div class="point-copy">
-        <p class="label">FITPOINTS</p>
-        <h2 id="fitpoints-title">운동으로 모은 핏포인트,<br><em>다른 제휴 지점에서도 써요.</em></h2>
-        <p>운동 미션을 달성하면 내 계정에 포인트가 쌓여요. 다른 네오마켓 제휴 지점에서 회원 승인을 받으면 이 포인트로 혜택권을 신청할 수 있어요.</p>
+        <p class="label">FITPOINTS <span>종목 간 혜택 예시</span></p>
+        <h2 id="fitpoints-title">헬스장에서 모은 핏포인트,<br><em>다른 종목의 혜택으로.</em></h2>
+        <p>헬스장에서 운동 미션을 달성해 모은 핏포인트로 제휴 골프 연습장이나 요가·필라테스 스튜디오의 혜택권을 신청하는 방식이에요.</p>
+        <p class="point-note">현재 헬스 외 종목은 체험용으로, 실제 혜택은 아직 제공되지 않아요.</p>
         <a class="text-link" href="#fitpoint-use">혜택권 사용 방법 <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
       </div>
-      <div class="point-route" role="img" aria-label="집 근처 지점에서 모은 핏포인트로 회사 근처 네오마켓 제휴 지점의 혜택권을 신청하는 예시">
-        <svg class="point-path" viewBox="0 0 400 130" fill="none" aria-hidden="true">
-          <path d="M89 67 Q197 -16 310 66" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-          <path d="m295 68 16-1-2-15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="point-route" role="img" aria-label="헬스장에서 적립한 핏포인트로 골프, 요가, 필라테스 제휴 지점 중 원하는 곳의 혜택을 받는 예시">
+        <div class="point-source">
+          <div><img src="assets/gym.webp" width="1774" height="887" loading="lazy" alt=""><b>P</b></div>
+          <div>헬스장<strong>핏포인트 적립</strong></div>
+        </div>
+        <svg class="point-path" viewBox="0 0 360 47" fill="none" aria-hidden="true">
+          <path d="M180 0v40M55 40V30q0-11 11-11h228q11 0 11 11v10" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <path d="m50 36 5 5 5-5m115 0 5 5 5-5m115 0 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <img src="assets/pose.webp" alt="" width="320" height="320" loading="lazy">
-        <div class="point-stop"><span class="point-coin">P</span>집 근처 지점<strong>핏포인트 적립</strong></div>
-        <div class="point-stop"><span class="point-gift"><svg aria-hidden="true" focusable="false" class="lucide lucide-gift" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="3" y="8" width="18" height="4" rx="1" /> <path d="M12 8v13" /> <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /> </svg></span>회사 근처 제휴 지점<strong>혜택권 사용</strong></div>
+        <div class="point-choices">
+          <div><img src="assets/golf.webp" width="1774" height="887" loading="lazy" alt="">골프</div>
+          <div><img src="assets/yoga.webp" width="1774" height="887" loading="lazy" alt="">요가</div>
+          <div><img src="assets/pilates.webp" width="1774" height="887" loading="lazy" alt="">필라테스</div>
+        </div>
       </div>
     </div>
   </section>
@@ -355,9 +364,9 @@
         <details><summary>어느 시설에서나 체크인할 수 있나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>네오하이브가 지원되는 센터에서 이용할 수 있어요. 방문 전에 앱에서 센터 정보와 이용권을 확인하고, 현장에서 센터가 안내하는 QR 또는 NFC로 체크인하세요.</p></details>
         <details><summary>핏포인트는 언제 쌓이나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>운동 시간 등 각 미션의 적립 조건을 충족하면 지급돼요. 체크인만으로 자동 적립되지는 않아요. 자세한 조건과 적립 내역은 앱에서 확인할 수 있습니다.</p></details>
         <details id="fitpoint-use">
-          <summary>다른 지점에서도 핏포인트를 쓸 수 있나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary>
-          <p>네. 핏포인트는 지점을 옮겨도 내 계정에 그대로 남아요. 앱에서 이용할 네오마켓 제휴 지점을 선택하고 회원 승인을 받은 뒤, 네오마켓에서 원하는 혜택권을 신청하세요. 안내데스크에서 신청을 승인하면 포인트가 차감돼요.</p>
-          <p>혜택의 종류와 필요한 포인트는 지점마다 달라요. 이미 발급받은 혜택권은 발급한 지점에서만 쓸 수 있어요.</p>
+          <summary>헬스장에서 모은 핏포인트로 다른 종목의 혜택도 받을 수 있나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary>
+          <p>핏포인트는 내 계정에 쌓여요. 헬스장에서 모은 포인트로 골프·요가·필라테스 제휴 지점의 혜택을 받는 모습은 종목 간 이용 예시예요. 현재 앱에서 헬스 외 종목은 체험만 가능해요.</p>
+          <p>실제 혜택권은 이용할 네오마켓 제휴 센터에서 회원 승인을 받은 뒤 신청할 수 있어요. 안내데스크에서 신청을 승인하면 포인트가 차감돼요. 혜택과 필요 포인트는 센터마다 다르고, 혜택권은 발급한 센터에서만 쓸 수 있어요.</p>
         </details>
         <details><summary>핏포인트가 쌓이면 티어가 올라가나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>핏포인트는 운동 미션을 달성하면 받는 보상이에요. 주간 티어 미리보기는 한 주 동안 체크인한 횟수를 기준으로 해요. 회원권 연장과 할인은 예시이며, 실제 혜택은 운동 종목과 티어에 따라 달라요.</p><a class="text-link" href="#tiers">주간 티어 미리보기 <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></details>
         <details><summary>시설 제휴는 어떻게 신청하나요? <svg aria-hidden="true" focusable="false" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></summary><p>시설명, 담당자명, 연락처와 관심 서비스를 남겨 주세요. 네오 하이브와 네오 스마트 중 하나만 선택하거나 두 서비스를 함께 문의할 수 있어요.</p><button class="text-link" data-dialog="partner">시설 제휴 문의 <svg aria-hidden="true" focusable="false" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></button></details>
@@ -391,8 +400,8 @@
   <a class="store" href="https://play.google.com/store/apps/details?id=com.neohiveapp" target="_blank" rel="noopener" aria-label="Google Play에서 네오하이브 보기 (새 창)"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-google-play" viewBox="0 0 16 16"> <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/> </svg> Google Play</a>
 </div>
 </dialog>
-<dialog id="movie" aria-label="소개 영상">
-  <div class="movie-head"><b>네오하이브 소개 영상</b><button type="button" class="round close" aria-label="닫기" data-close><svg aria-hidden="true" focusable="false" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+<dialog id="movie" aria-label="네오 스마트 NFC 사용법">
+  <div class="movie-head"><b>네오 스마트 NFC 사용법</b><button type="button" class="round close" aria-label="닫기" data-close><svg aria-hidden="true" focusable="false" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
   <video controls playsinline preload="none"></video>
 </dialog>
 <dialog id="partner" aria-labelledby="form-title">
@@ -419,7 +428,7 @@
 </dialog>
 <script>
   // Execute both scripts in order when opening the HTML file directly.
-  const scripts = location.protocol === 'file:' ? ['assets/local.js', 'site.js?v=7921be32e6'] : ['site.js?v=7921be32e6'];
+  const scripts = location.protocol === 'file:' ? ['assets/local.js', 'site.js?v=62ebf2dcdc'] : ['site.js?v=62ebf2dcdc'];
   for (const src of scripts) {
     const script = document.createElement('script');
     script.async = false;
