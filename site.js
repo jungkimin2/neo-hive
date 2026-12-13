@@ -443,6 +443,15 @@ one('[data-send]').addEventListener('click',()=>{
 });
 one('#partner').addEventListener('close',()=>{form.hidden=false;review.hidden=true;});
 
+// Open the FAQ answer before following the link so the browser scrolls to the expanded text.
+const pointUsage=one('#fitpoint-use');
+one('a[href="#fitpoint-use"]').addEventListener('click',()=>{pointUsage.open=true});
+function revealPointUsage(){
+  if(location.hash==='#fitpoint-use')pointUsage.open=true;
+}
+window.addEventListener('hashchange',revealPointUsage);
+revealPointUsage();
+
 // Weekly preview only. Check-ins on the same day count once.
 const checkins=one('#checkins'), honor=one('.honor'), badges=many('.honor-track button');
 const badgeDisplay=one('.medal-image img');

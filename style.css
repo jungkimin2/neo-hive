@@ -75,7 +75,7 @@ h1{font-size:clamp(70px,6.85vw,116px);font-weight:830;letter-spacing:-.057em;wor
 .sports button[aria-pressed=true],.sports button:hover{color:var(--mint)}
 .slide-control{gap:12px}
 .guide,.partners,.faq,.invites{padding-block:var(--pad)}
-.guide{background:#f3f7f7;color:#091b23}
+.guide{background:#f3f7f7;color:#091b23;padding-bottom:clamp(36px,5vw,78px)}
 .guide .label{color:#03745f}
 .guide-grid,.invite-grid,.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .guide h2{font-size:clamp(36px,3.92vw,64px)}
@@ -509,6 +509,41 @@ input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;accent-color:
  .hero.has-reel .scene-label{white-space:nowrap}
 }
 
+
+/* Account-wide FitPoints and center-specific rewards */
+#fitpoints{scroll-margin-top:24px;background:#f3f7f7;padding-bottom:clamp(56px,7vw,112px)}
+.point-banner{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(32px,4.3vw,70px) clamp(32px,5vw,84px);border-radius:32px;background:radial-gradient(ellipse 46% 90% at 77% 28%,#0d534e,transparent),linear-gradient(110deg,#081c2a,#042f35);color:#fff}
+.point-copy .label{margin-bottom:18px}
+.point-copy h2{font-size:clamp(25px,3vw,46px);line-height:1.22;letter-spacing:-.052em}
+.point-copy p:not(.label){max-width:29em;margin-top:18px;font-size:clamp(16px,1.2vw,19px);line-height:1.68;color:#c2d5dc;text-wrap:pretty}
+.point-copy .text-link{font-size:clamp(15px,1.13vw,18px);min-height:44px;margin:12px 0 -10px;gap:7px}
+.point-copy .text-link svg{width:18px;transition:transform .2s}
+.point-copy .text-link:hover svg{transform:translateX(4px)}
+.point-route{container-type:inline-size;position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:flex-end;width:100%;max-width:510px;justify-self:center;aspect-ratio:1.88}
+.point-route img{position:absolute;top:0;left:34%;width:32%;height:auto;filter:drop-shadow(0 9px 10px #00151261)}
+.point-path{position:absolute;left:0;top:8%;width:100%;height:auto;z-index:-1;color:#6affdb}
+.point-stop{display:flex;flex-direction:column;align-items:center;width:32%;color:#c5dcdf;font-size:clamp(12px,3.1cqi,16px);letter-spacing:-.03em;white-space:nowrap}
+.point-stop strong{color:white;font-size:clamp(15px,4.2cqi,22px);font-weight:720;letter-spacing:-.045em}
+.point-stop span{display:grid;place-items:center;width:48%;aspect-ratio:1;border-radius:50%;margin-bottom:clamp(10px,3.1cqi,17px)}
+.point-coin{font-size:8.7cqi;font-weight:900;line-height:1;color:#975200;box-shadow:0 0 0 1.7cqi #ffdf771a,0 4px 0 #cf7c0a,0 10px 28px #12240966,inset 0 0 0 .7cqi #ffe89a,inset 0 0 0 1.15cqi #efaa23;background:linear-gradient(140deg,#fff6ae,#ffcc4f 57%,#ffad13);text-shadow:0 1px #fff9b3}
+.point-gift{background:var(--action);color:#052e33;box-shadow:0 0 0 1.7cqi #36eac025,0 4px 0 #118a80,0 10px 28px #00242255,inset 0 0 0 .7cqi #b5fff589}
+.point-gift svg{width:55%;height:55%;stroke-width:2.1}
+#fitpoint-use{scroll-margin-top:clamp(30px,10svh,100px)}
+#fitpoint-use p+p{margin-top:12px}
+@media(max-width:850px){
+ .point-banner{grid-template-columns:1fr;gap:30px;border-radius:24px;padding:clamp(22px,6vw,42px)}
+ .point-copy h2{font-size:clamp(21px,6.55vw,36px)}
+ .point-copy p:not(.label){margin-top:13px;max-width:35em;font-size:clamp(15px,3.8vw,17px)}
+ .point-copy .label{margin-bottom:13px}
+ .point-copy .text-link{margin-top:6px}
+ .point-route{max-width:395px;aspect-ratio:1.74}
+ .point-path{top:14%}
+}
+@media(max-width:420px){
+ .point-banner{padding:26px 5.4vw}
+ .point-route{width:97%;aspect-ratio:1.57}
+ .point-path{top:15%}
+}
 
 /* Weekly badge preview */
 .honor{--tier:#ffda7a;--progress:57.14%;background:#06131c;border-block:1px solid #92f1ed13;overflow:hidden;padding:calc(var(--pad) * .79) 0}
