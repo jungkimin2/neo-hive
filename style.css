@@ -518,26 +518,26 @@ body:has(.hero.is-expanded){overflow:hidden}
 }
 
 
-/* A cross-sport example, distinct from rewards available today. */
+/* The account wallet connects workout missions to participating venues. */
 #fitpoints{scroll-margin-top:24px;background:#f3f7f7;padding-bottom:clamp(56px,7vw,112px)}
 .point-banner{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(32px,4.3vw,70px) clamp(32px,5vw,84px);border-radius:32px;background:radial-gradient(ellipse 46% 90% at 77% 28%,#0d534e,transparent),linear-gradient(110deg,#081c2a,#042f35);color:#fff}
 .point-copy .label{margin-bottom:18px}
 .point-copy .label span{font-size:13px;letter-spacing:-.02em;line-height:1.3;color:#adf2df;padding-left:12px;border-left:1px solid #90e6da6b}
 .point-copy h2{font-size:clamp(25px,3vw,46px);line-height:1.22;letter-spacing:-.052em}
-.point-copy h2+p{max-width:29em;margin-top:18px;font-size:clamp(16px,1.2vw,19px);line-height:1.68;color:#d7e8ed;text-wrap:pretty}
-.point-note{font-size:clamp(13px,1vw,15px);color:#aac8cf;margin-top:10px;line-height:1.52;text-wrap:pretty}
+.point-copy h2+p{max-width:29em;margin-top:18px;font-size:clamp(16px,1.2vw,19px);line-height:1.68;color:#d7e8ed;text-wrap:balance}
+.point-note{font-size:clamp(13px,1vw,15px);color:#aac8cf;margin-top:10px;line-height:1.52;text-wrap:balance}
 .point-copy .text-link{font-size:clamp(15px,1.13vw,18px);min-height:44px;margin:12px 0 -10px;gap:7px}
 .point-copy .text-link svg{width:18px;transition:transform .2s}
 .point-copy .text-link:hover svg{transform:translateX(4px)}
 .point-route{container-type:inline-size;display:grid;width:100%;max-width:515px;justify-self:center}
 .point-source{display:flex;justify-content:center;align-items:center;gap:4cqi;color:#cee8e9;font-size:clamp(14px,3.7cqi,18px)}
 .point-source strong{display:block;color:#7dffda;font-size:clamp(19px,5cqi,25px);font-weight:740;letter-spacing:-.045em}
-.point-source>div:first-child{position:relative;width:20%;aspect-ratio:1}
-.point-source img{width:100%;height:100%;object-fit:cover;object-position:96% center;border-radius:50%;border:2px solid #70e3c7}
-.point-source b{display:grid;place-items:center;position:absolute;right:-3%;bottom:-1%;width:37%;aspect-ratio:1;border-radius:50%;color:#854809;font-weight:900;background:linear-gradient(140deg,#fff7b2,#ffb224);border:2px solid #ffec8b;box-shadow:0 2px 0 #aa5f0e;font-size:4.5cqi;line-height:1}
+.point-wallet{display:grid;place-items:center;position:relative;width:18%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#7cffb2,#5dfdff);color:#061b1a;box-shadow:0 0 6cqi #5dfdff35}
+.point-wallet svg{width:51%;height:51%}
+.point-wallet b{position:absolute;right:-5%;bottom:-2%;display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;color:#854809;font-weight:900;background:linear-gradient(140deg,#fff7b2,#ffb224);border:2px solid #ffec8b;box-shadow:0 2px 0 #aa5f0e;font-size:4.4cqi;line-height:1}
 .point-path{width:100%;height:auto;color:#73eaca;margin:2.6cqi 0 1.4cqi}
-.point-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;text-align:center;font-size:clamp(15px,4.2cqi,20px);font-weight:670}
-.point-choices img{width:100%;height:auto;aspect-ratio:1.23;object-fit:cover;object-position:right center;border-radius:clamp(10px,3.4cqi,18px);margin-bottom:1.7cqi;border:1px solid #bfe9e42b}
+.point-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5%;text-align:center;font-size:clamp(13px,4.1cqi,19px);font-weight:670}
+.point-choices img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:right center;border-radius:clamp(10px,3.4cqi,18px);margin-bottom:1.7cqi;border:1px solid #bfe9e42b}
 #fitpoint-use{scroll-margin-top:clamp(30px,10svh,100px)}
 #fitpoint-use p+p{margin-top:12px}
 @media(max-width:850px){
