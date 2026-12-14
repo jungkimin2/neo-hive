@@ -545,7 +545,8 @@ one('#copy').addEventListener('click',async () => {
 async function cardArt(key) {
   const img=new Image();
   const ext=['neohive-mark','wordmark'].includes(key) ? '.png' : '.webp';
-  img.src=localMedia(key) || 'assets/'+key+ext;
+  const url=key==='neohive-mark' ? one('.invite-top img').src : 'assets/'+key+ext;
+  img.src=localMedia(key) || url;
   await img.decode();
   return img;
 }
@@ -566,6 +567,7 @@ async function makeCard(info) {
   };
   ctx.save();
   ctx.shadowColor='#03151c85';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+  ctx.imageSmoothingQuality='high';
   ctx.drawImage(mark,59,45,80,80);
   const wordHeight=208*word.height/word.width;
   ctx.drawImage(word,149,85-wordHeight/2,208,wordHeight);
