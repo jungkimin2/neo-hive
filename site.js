@@ -511,7 +511,7 @@ function renderInvite(){
   one('strong',preview).textContent = info.name;
   fields[0].textContent = info.date;
   fields[1].textContent = info.place;
-  one('img',preview).src = 'assets/'+info.photo+'.webp';
+  one(':scope > img:first-child',preview).src = 'assets/'+info.photo+'.webp';
   statusText.textContent = '';
   one('#manual').hidden = true;
 }
@@ -544,12 +544,13 @@ one('#copy').addEventListener('click',async () => {
 
 async function cardArt(key) {
   const img=new Image();
-  img.src=localMedia(key) || 'assets/'+key+'.webp';
+  const ext=['neohive-mark','wordmark'].includes(key) ? '.png' : '.webp';
+  img.src=localMedia(key) || 'assets/'+key+ext;
   await img.decode();
   return img;
 }
 async function makeCard(info) {
-  const [bg,bee]=await Promise.all([cardArt(info.photo),cardArt('pose'),document.fonts.ready]);
+  const [bg,bee,mark,word]=await Promise.all([cardArt(info.photo),cardArt('pose'),cardArt('neohive-mark'),cardArt('wordmark'),document.fonts.ready]);
   const canvas=document.createElement('canvas');
   canvas.width=1080; canvas.height=1200;
   const ctx=canvas.getContext('2d');
@@ -563,7 +564,12 @@ async function makeCard(info) {
     do {ctx.font=weight+' '+size+'px Pretendard, sans-serif'; size-=1;} while(size>20 && ctx.measureText(text).width>max);
     ctx.fillText(text,x,y,max);
   };
-  draw('NEOHIVE',66,100,48,900,'#35f5be',530);
+  ctx.save();
+  ctx.shadowColor='#03151c85';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+  ctx.drawImage(mark,59,45,80,80);
+  const wordHeight=208*word.height/word.width;
+  ctx.drawImage(word,149,85-wordHeight/2,208,wordHeight);
+  ctx.restore();
   draw('운동 초대장',840,98,34,650,'#fff',190);
   draw(info.name,66,870,90,810,'#ffffff',955);
   draw('시간',70,995,33,700,'#37f5bd',88);
